@@ -1,6 +1,6 @@
 # Spec: Rutledge Logic Labs catalog site
-status: draft
-approved_by:
+status: approved
+approved_by: Itz, 2026-12-19 (Phase 1 only; Phase 2 email gets its own plan; leans accepted for open questions 3 to 5)
 repo: DEV-Rutledge/Rutledge-Logic-Labs (public)
 decisions: D-071, D-072, D-073, D-074, D-075, D-076 (plus D-066 brand)
 
@@ -148,6 +148,6 @@ Unknown fields are ignored. A repo with an invalid or missing manifest is left o
 ## Open questions
 1. **(Deferred to Phase 2) Email provider and sending setup.** Itz picks the provider (needs a free tier, double opt-in, an export, an unsubscribe link in every send and an API key Ryan holds). Sending from a rutledgelogic.com address also needs DNS records (SPF, DKIM, DMARC) added at the domain host. Build and tests use a mock, so this blocks real sends only.
 2. **(Deferred to Phase 2) Contact address and mailing address.** Confirm the exact address for the privacy page (lean: the Rutledge Logic address already used on rutledgelogic.com). US commercial email rules also expect a valid postal address in each marketing email, so Ryan needs to choose one (a PO box or a registered-agent address works if he'd rather not publish his home address).
-3. **GitHub views.** Stars and downloads are public and easy. Repo views come from GitHub's traffic API, which needs a token with push access to each repo and keeps only 14 days of history. Lean: leave views out of the public site, and add a small private daily snapshot job later so a trend exists. That needs storage and a second, more powerful token, so it should be its own plan item, with Itz's okay.
-4. **Analytics for the catalog's own visits.** Lean: Vercel Web Analytics (cookieless). Say if you'd rather skip it.
-5. **Top 3 ranking.** Lean: total Release downloads, ties by stars, as written above. Say if "all time" should weigh stars more.
+3. **GitHub views: resolved.** Left out of the public site and out of Phase 1. A private daily snapshot job (needs storage and a push-access token) is a later, separate plan that needs Itz's okay first. Until then GitHub's own Insights tab shows views for 14 days.
+4. **Analytics: resolved.** Vercel Web Analytics (cookieless, no consent banner).
+5. **Top 3 ranking: resolved.** Total Release downloads, ties by stars.
