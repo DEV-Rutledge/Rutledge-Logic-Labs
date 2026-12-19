@@ -1,17 +1,22 @@
 # Spec: Rutledge Logic Labs catalog site
-status: draft
-approved_by:
+status: approved
+approved_by: Itz, 2026-12-19 (Phase 1 only; Phase 2 email gets its own plan; leans accepted for open questions 3 to 5)
 repo: DEV-Rutledge/Rutledge-Logic-Labs (public)
 decisions: D-071, D-072, D-073, D-074, D-075, D-076 (plus D-066 brand)
 
 > This repo is public, so this file is too. Keep prospect, client and pricing details out of it.
+
+## Phasing (decided by Itz, 2026-12-19)
+- **Phase 1, build now:** the catalog with discovery, cards, product pages, Top 3, filters, Download and View source. No email signup, no data collected, no cookies.
+- **Phase 2, later:** email signup, confirm and unsubscribe pages, and `/privacy`. It starts once Itz has picked a provider. Everything marked **(Phase 2)** below waits until then.
+- Phase 1 still shows a quiet "Follow along" link to GitHub and Rutledge Logic's social accounts, so visitors have a way to come back.
 
 ## User stories
 - As a **builder or tinkerer**, I want to see every free tool Ryan has built, with a screenshot and one honest line about what it does,
   so that I can decide in under a minute whether to try it.
 - As a **visitor who likes a tool**, I want a Download button and a View source button on the listing,
   so that I can run it myself without signing up for anything.
-- As a **visitor who wants more**, I want a way to hear about new tools by email, with a clear yes and an easy way out,
+- **(Phase 2)** As a **visitor who wants more**, I want a way to hear about new tools by email, with a clear yes and an easy way out,
   so that I don't have to keep checking back.
 - As **Ryan**, I want a product to show up in the catalog just because its repo is public, tagged and has a manifest,
   so that listing a new tool is a repo setting and a JSON file, not a site deploy.
@@ -27,7 +32,7 @@ labs.rutledgelogic.com (Next.js on Vercel, cached server-side)
         │  catalog grid → product page
         ├── Download  → GitHub Release asset
         ├── View source → repo
-        └── Email signup → email provider (double opt-in)
+        └── Email signup → email provider (double opt-in)   [Phase 2]
 ```
 
 ### Discovery (src/integrations/github.ts + src/services/catalog.ts)
@@ -53,11 +58,11 @@ Unknown fields are ignored. A repo with an invalid or missing manifest is left o
 `screenshot` is optional (decided). A neutral prism placeholder shows when it's missing.
 
 ### Pages
-- **`/`** : header and short intro in Ryan's first-person voice, a **Top 3 all time** row (see Ordering), filter chips by `type`, a grid of product cards, the email signup, a footer with the "want this set up for your business?" line.
+- **`/`** : header and short intro in Ryan's first-person voice, a **Top 3 all time** row (see Ordering), filter chips by `type`, a grid of product cards, the email signup (Phase 2), a footer with the "want this set up for your business?" line.
 - **`/p/<repo>`** : one product. Screenshot, name, pitch, tags, Download and View source buttons, real GitHub numbers (see below), the README link, and the soft Rutledge Logic line.
-- **`/unsubscribe`** and **`/confirm`** : landing pages for the email links.
-- **`/privacy`** : what the signup collects and how to be removed (D-074, standards/security.md).
-- **404 and empty state**: with no products yet, `/` shows an honest "The first tools are on the way" message and the signup, not an empty grid.
+- **(Phase 2) `/unsubscribe`** and **`/confirm`** : landing pages for the email links.
+- **(Phase 2) `/privacy`** : what the signup collects and how to be removed (D-074, standards/security.md).
+- **404 and empty state**: with no products yet, `/` shows an honest "The first tools are on the way" message and the Follow along links (the signup in Phase 2), not an empty grid.
 
 ### Product card and buttons
 - Card: screenshot, name, `type` badge, pitch, tags, **Download** (primary) and **View source** (secondary).
@@ -70,7 +75,7 @@ Unknown fields are ignored. A repo with an invalid or missing manifest is left o
 1. **Top 3 all time** sits above everything: the three products with the most total Release downloads, ties broken by stars. Products with zero downloads don't qualify, and the row is hidden until at least four products are listed.
 2. Everything below is the full grid, **newest Release first**. A product in the Top 3 also appears in the grid.
 
-### Email signup (src/integrations/email.ts, provider TBD, see Open question 1)
+### (Phase 2) Email signup (src/integrations/email.ts, provider TBD, see Open question 1)
 - Field: **email only** (D-074). One checkbox, unchecked by default: "Email me when Ryan ships a new free tool. About once a month at most, and one click to stop."
 - **Double opt-in:** submit sends a confirmation email, and the address joins the list only after the link is clicked.
 - Every email carries a one-click unsubscribe link, and `/unsubscribe` removes the address immediately with no login.
@@ -94,15 +99,15 @@ Unknown fields are ignored. A repo with an invalid or missing manifest is left o
 6. WHEN a product has a `download` asset on its latest Release THEN the Download button links to that asset, and WHEN it has none THEN the button is absent and View source remains.
 7. WHEN a visitor taps View source THEN they land on that product's GitHub repo.
 8. WHEN a visitor picks a type filter chip THEN only that type's cards show, and the "All" chip restores the full grid. The filter is a plain link (`/?type=app`), so it works without JavaScript.
-9. WHEN a visitor submits a valid email with the box checked THEN they see "Check your inbox to confirm", a confirmation email is sent, and they are not on the list yet.
-10. WHEN they click the confirmation link THEN they join the list and see a confirmation page. WHEN the box is unchecked or the email is invalid THEN no email is sent and the form explains why.
-11. WHEN a visitor opens any email's unsubscribe link THEN they are removed in one click with no login.
-12. WHEN the signup route gets a filled honeypot or too many requests from one IP THEN it rejects the request without sending email.
+9. **(Phase 2)** WHEN a visitor submits a valid email with the box checked THEN they see "Check your inbox to confirm", a confirmation email is sent, and they are not on the list yet.
+10. **(Phase 2)** WHEN they click the confirmation link THEN they join the list and see a confirmation page. WHEN the box is unchecked or the email is invalid THEN no email is sent and the form explains why.
+11. **(Phase 2)** WHEN a visitor opens any email's unsubscribe link THEN they are removed in one click with no login.
+12. **(Phase 2)** WHEN the signup route gets a filled honeypot or too many requests from one IP THEN it rejects the request without sending email.
 13. WHEN `/` is viewed at 390px and 1280px THEN there is no horizontal scroll, all tap targets are at least 44px and body text meets WCAG AA.
 17. WHEN at least four products have downloads THEN the Top 3 row shows the three with the most downloads (ties by stars) above the grid, and the grid is ordered newest Release first. WHEN fewer than four are listed THEN there is no Top 3 row.
-14. WHEN no products are in the catalog THEN `/` shows the "first tools are on the way" state with the signup, not an empty grid.
+14. WHEN no products are in the catalog THEN `/` shows the "first tools are on the way" state with the Follow along links, not an empty grid.
 15. WHEN CI runs on a pull request THEN lint, typecheck, unit tests, e2e and build pass, and a secret scan finds nothing (D-073).
-16. WHEN a page loads THEN the browser console has no errors, and no third-party font or script is requested other than GitHub image hosts and the email provider's form endpoint.
+16. WHEN a page loads THEN the browser console has no errors, and no third-party font or script is requested other than GitHub image hosts (plus the email provider's endpoint in Phase 2).
 
 ## Evidence required
 | # | Criterion | Evidence |
@@ -112,7 +117,7 @@ Unknown fields are ignored. A repo with an invalid or missing manifest is left o
 | 5 | No HTML injection | Vitest plus Playwright: `<script>` in `pitch` renders as text |
 | 6, 7 | Buttons | Playwright with a mocked GitHub; screenshots 390 and 1280 of a card with and without a download |
 | 8 | Filter | Playwright, JS disabled and enabled |
-| 9, 10, 11 | Signup flow | Playwright against a mocked provider; short video of the full opt-in and unsubscribe flow |
+| 9, 10, 11 (Phase 2) | Signup flow | Playwright against a mocked provider; short video of the full opt-in and unsubscribe flow |
 | 12 | Abuse guard | Vitest on the route handler |
 | 13 | Layout and contrast | Screenshots 390 and 1280 of `/`, `/p/<repo>`, signup; measured contrast report |
 | 14 | Empty state | Screenshot 390 and 1280 |
@@ -141,8 +146,8 @@ Unknown fields are ignored. A repo with an invalid or missing manifest is left o
 - **Privacy contact:** the Rutledge Logic email address (exact address in Open question 2).
 
 ## Open questions
-1. **Email provider and sending setup.** Itz picks the provider (needs a free tier, double opt-in, an export, an unsubscribe link in every send and an API key Ryan holds). Sending from a rutledgelogic.com address also needs DNS records (SPF, DKIM, DMARC) added at the domain host. Build and tests use a mock, so this blocks real sends only.
-2. **Contact address and mailing address.** Confirm the exact address for the privacy page (lean: the Rutledge Logic address already used on rutledgelogic.com). US commercial email rules also expect a valid postal address in each marketing email, so Ryan needs to choose one (a PO box or a registered-agent address works if he'd rather not publish his home address).
-3. **GitHub views.** Stars and downloads are public and easy. Repo views come from GitHub's traffic API, which needs a token with push access to each repo and keeps only 14 days of history. Lean: leave views out of the public site, and add a small private daily snapshot job later so a trend exists. That needs storage and a second, more powerful token, so it should be its own plan item, with Itz's okay.
-4. **Analytics for the catalog's own visits.** Lean: Vercel Web Analytics (cookieless). Say if you'd rather skip it.
-5. **Top 3 ranking.** Lean: total Release downloads, ties by stars, as written above. Say if "all time" should weigh stars more.
+1. **(Deferred to Phase 2) Email provider and sending setup.** Itz picks the provider (needs a free tier, double opt-in, an export, an unsubscribe link in every send and an API key Ryan holds). Sending from a rutledgelogic.com address also needs DNS records (SPF, DKIM, DMARC) added at the domain host. Build and tests use a mock, so this blocks real sends only.
+2. **(Deferred to Phase 2) Contact address and mailing address.** Confirm the exact address for the privacy page (lean: the Rutledge Logic address already used on rutledgelogic.com). US commercial email rules also expect a valid postal address in each marketing email, so Ryan needs to choose one (a PO box or a registered-agent address works if he'd rather not publish his home address).
+3. **GitHub views: resolved.** Left out of the public site and out of Phase 1. A private daily snapshot job (needs storage and a push-access token) is a later, separate plan that needs Itz's okay first. Until then GitHub's own Insights tab shows views for 14 days.
+4. **Analytics: resolved.** Vercel Web Analytics (cookieless, no consent banner).
+5. **Top 3 ranking: resolved.** Total Release downloads, ties by stars.

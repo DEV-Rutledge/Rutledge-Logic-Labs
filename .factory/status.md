@@ -1,10 +1,12 @@
 # Status: Rutledge Logic Labs catalog site
-stage: spec
+stage: plan
 updated: 2026-12-19
-summary: Spec drafted (17 acceptance criteria). Itz answered the first round; 5 open questions remain. Waiting on approval.
-next_action: Itz picks the email provider, confirms contact and mailing address, then approves the spec. Next stage is plan.
-blocker: Spec approval.
+summary: Spec approved (Phase 1 catalog only, 17 criteria). Plan drafted with 5 build slices.
+next_action: Itz reviews .factory/plan.md and okays slice 1 (scaffold). Next stage is build.
+blocker: Plan approval.
 
 ## History
 - 2026-12-19 intake: brief and D-071 to D-076 agreed with Itz
 - 2026-12-19 spec: draft written in the local repo (branch spec/catalog-site)
+- 2026-12-19 spec: approved by Itz; email signup split into Phase 2
+- 2026-12-19 plan: draft written
