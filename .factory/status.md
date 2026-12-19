@@ -1,8 +1,8 @@
 # Status: Rutledge Logic Labs catalog site
-stage: plan
+stage: prove
 updated: 2026-12-19
-summary: Slice 3 (catalog UI) built on branch build/catalog-ui. 54 unit and 26 e2e tests pass. Slices 1 and 2 merged.
-next_action: Itz merges the slice 3 PR and confirms the Follow along links and intro copy. Then slice 4 (prove).
+summary: Slices 1 to 3 merged. Slice 4 (prove) built on branch build/prove: screenshots, contrast report, analytics, all checks green.
+next_action: Itz merges the slice 4 PR. Then slice 5 (preview deploy) uses .factory/human-checklist.md.
 blocker: none
 
 ## History
@@ -17,3 +17,5 @@ blocker: none
 
 - 2026-12-19 build: slice 2 merged
 - 2026-12-19 build: slice 3 catalog UI complete, PR opened
+- 2026-12-19 build: slice 3 merged
+- 2026-12-19 prove: slice 4 complete (screenshots, contrast report, analytics), PR opened

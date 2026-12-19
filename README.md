@@ -1,9 +1,9 @@
-﻿# Rutledge Logic Labs
+# Rutledge Logic Labs
 
 The catalog site for the free, open-source tools Ryan builds at [Rutledge Logic](https://rutledgelogic.com).
 It lists tools automatically from public repos in the DEV-Rutledge GitHub organization, with a Download and a View source button on each.
 
-Status: under construction. The catalog itself isn't built yet; this repo currently holds the app skeleton, CI and the approved spec and plan in [`.factory/`](.factory).
+Status: the catalog is built and being proved; it isn't live yet. The approved spec and plan are in [`.factory/`](.factory). To add a tool, see [docs/product-repo-guide.md](docs/product-repo-guide.md).
 
 ## How a tool gets listed
 A repo shows up here when it is public, owned by DEV-Rutledge, has the `rutledge-free` topic and has a `rutledge.json` manifest at its root.
