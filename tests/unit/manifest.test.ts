@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+import { manifestSchema } from "@/lib/manifest";
+import { manifestJson } from "../fixtures/github";
+
+const parse = (over: Record<string, unknown> = {}) =>
+  manifestSchema.safeParse(JSON.parse(manifestJson(over)));
+
+describe("manifest schema", () => {
+  it("accepts a valid manifest", () => {
+    expect(parse().success).toBe(true);
+  });
+
+  it("makes screenshot, download and tags optional", () => {
+    const r = manifestSchema.parse({ name: "A", type: "plugin", pitch: "p" });
+    expect(r).toMatchObject({ screenshot: null, download: null, tags: [] });
+  });
+
+  it("ignores unknown fields", () => {
+    expect(parse({ somethingNew: 1 }).success).toBe(true);
+  });
+
+  it.each([
+    ["bad type", { type: "game" }],
+    ["empty name", { name: "  " }],
+    ["name over 60", { name: "x".repeat(61) }],
+    ["pitch over 160", { pitch: "x".repeat(161) }],
+    ["more than 5 tags", { tags: ["a", "b", "c", "d", "e", "f"] }],
+    ["uppercase tag", { tags: ["Demo"] }],
+    ["tag over 24", { tags: ["x".repeat(25)] }],
+  ])("rejects %s", (_label, over) => {
+    expect(parse(over).success).toBe(false);
+  });
+
+  it.each([
+    "../secrets.png",
+    "/etc/shot.png",
+    "https://evil.example/x.png",
+    "a\\b.png",
+    "docs/shot.svg",
+    "docs/shot",
+  ])("rejects screenshot path %s", (p) => {
+    expect(parse({ screenshot: p }).success).toBe(false);
+  });
+
+  it("keeps HTML in text fields as plain strings (rendered as text later)", () => {
+    const r = parse({ pitch: "<script>alert(1)</script>" });
+    expect(r.success && r.data.pitch).toBe("<script>alert(1)</script>");
+  });
+});
