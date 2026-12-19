@@ -78,7 +78,7 @@ export function createGithubClient(opts: { token?: string; fetchFn?: FetchFn } =
     async listOrgRepos() {
       const all: GithubRepo[] = [];
       for (let page = 1; page <= 10; page++) {
-        const json = await api(`/orgs/${OWNER}/repos?type=public&per_page=100&page=${page}`);
+        const json = await api(`/users/${OWNER}/repos?type=owner&per_page=100&page=${page}`);
         const batch = z.array(repoSchema).parse(json);
         all.push(...batch);
         if (batch.length < 100) break;

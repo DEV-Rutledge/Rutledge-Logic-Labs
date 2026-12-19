@@ -40,7 +40,7 @@ The catalog lives in Next.js's server fetch cache (`revalidate = 3600`). Owner o
 
 ## Contracts (APIs, events, third parties)
 **GitHub REST API, read-only, server-side only.** Env var `GITHUB_TOKEN` (fine-grained, public repositories read-only, no write scopes). It never reaches the browser.
-- `GET /orgs/DEV-Rutledge/repos?type=public&per_page=100` returns every public repo with its `topics`, `fork`, `archived`, `stargazers_count` and `default_branch`. Keep repos whose topics include `rutledge-free` and that aren't forks or archived. This replaces topic search, which lags behind new topics and has a lower rate limit. The catalog repo itself never gets the topic. Paginate if the org passes 100 repos.
+- `GET /users/DEV-Rutledge/repos?type=owner&per_page=100` returns every public repo with its `topics`, `fork`, `archived`, `stargazers_count` and `default_branch`. Keep repos whose topics include `rutledge-free` and that aren't forks or archived. This replaces topic search, which lags behind new topics and has a lower rate limit. The catalog repo itself never gets the topic. Paginate if the account passes 100 repos.
 - `GET https://raw.githubusercontent.com/DEV-Rutledge/<repo>/<default_branch>/rutledge.json` for the manifest (not counted against the API limit).
 - `GET /repos/DEV-Rutledge/<repo>/releases?per_page=100` gives the latest Release (newest `published_at`), its assets for the Download button, and the sum of every asset's `download_count` across releases for the Top 3. Ignore drafts and prereleases.
 - Screenshot URL: `raw.githubusercontent.com/DEV-Rutledge/<repo>/<default_branch>/<manifest.screenshot>`, shown through `next/image`. Only accept `.png`, `.jpg` and `.webp` paths with no `..` or leading `/` or scheme.
