@@ -7,7 +7,7 @@ Nothing here blocks building. Claude keeps this list current as slices land. Tic
   Keep it out of chat and out of any file.
 - [x] **2. Vercel project.** Add New Project, import DEV-Rutledge/Rutledge-Logic-Labs. Framework: Next.js (auto). Production branch: `main`.
 - [x] **3. Env var.** In that Vercel project: Settings, Environment Variables, add `GITHUB_TOKEN` (Production and Preview) with the token from step 1.
-- [ ] **4. Web Analytics.** Vercel project, Analytics tab, Enable. (The site only loads the script on Vercel, and it uses no cookies.)
+- [x] **4. Web Analytics.** Vercel project, Analytics tab, Enable. (The site only loads the script on Vercel, and it uses no cookies.)
 - [x] **5. Check the preview URL.** The home page should show "The first tools are on the way" until a real product exists.
 
 ## B. Repo settings on GitHub (about 5 minutes)
@@ -17,7 +17,7 @@ Nothing here blocks building. Claude keeps this list current as slices land. Tic
 
 ## C. At launch
 - [ ] **9. First real product.** Follow `docs/product-repo-guide.md` (public repo, `rutledge-free` topic, `rutledge.json`, a Release with the download file). It appears on the site within an hour.
-- [ ] **10. DNS.** Vercel project, Settings, Domains, add `labs.rutledgelogic.com`, then add the DNS record Vercel shows you at your domain host.
+- [x] **10. DNS.** Vercel project, Settings, Domains, add `labs.rutledgelogic.com`, then add the DNS record Vercel shows you at your domain host.
 - [ ] **11. Look at a real screenshot.** Once a product with a `screenshot` is listed, confirm it loads on the card. It's the one thing the sample products can't prove.
 - [ ] **12. Announce** through Rutledge Logic's accounts (decided).
 

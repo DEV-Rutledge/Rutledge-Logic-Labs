@@ -2,7 +2,7 @@
 stage: launch
 updated: 2026-12-20
 summary: Slices 1 to 5 done. Production is live on Vercel (rutledge-logic-labs.vercel.app) and shows the empty state, because no product repo is listed yet.
-next_action: List the first real product (docs/product-repo-guide.md), then add labs.rutledgelogic.com in Vercel and DNS.
+next_action: List the first real product (Market Day, docs/product-repo-guide.md).
 blocker: none
 
 ## History
@@ -21,3 +21,4 @@ blocker: none
 - 2026-12-19 prove: slice 4 complete (screenshots, contrast report, analytics), PR opened
 - 2026-12-19 build: users-endpoint fix merged (PR #7)
 - 2026-12-20 deploy: slice 5 confirmed. Vercel project, GITHUB_TOKEN (production and preview) and production deploy of main are in place
+- 2026-12-20 launch: labs.rutledgelogic.com verified in Vercel (DNS at Hostinger); Web Analytics on
