@@ -1,5 +1,6 @@
 # Spec: Tool directory (`/tools`) and weekly agent routine
-status: draft
+status: approved
+approved_by: Ryan, 2026-12-20 (PR #9 merged)
 repo: DEV-Rutledge/Rutledge-Logic-Labs (public)
 related: `.factory/spec.md` (catalog, approved), Phase 2 email (provider: Kit, account not created yet)
 
@@ -130,7 +131,7 @@ paid API usage, daily runs, auto-sending email.
 3. Approve the scheduled task when it is created (a one-time prompt).
 4. Merge the weekly PRs.
 
-## Open questions
-1. Name on the page: "Tool Finder" (my lean), "Vendor Toolbox", or just "Tools"?
-2. First queue item: market vendors × take card payments (my lean, it's closest to Market Day), or another?
-3. Is Monday a good research day, or should the PR land on a day you have more time?
+## Decisions (Ryan, 2026-12-20)
+1. Name on the page: **Tool Finder**.
+2. First queue item: **market vendors × taking card payments at a self-serve (honor) stand**. A sharp, under-served pain.
+3. Research PRs land on **Mondays**.

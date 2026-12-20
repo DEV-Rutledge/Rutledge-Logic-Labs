@@ -21,14 +21,14 @@ export default defineConfig({
     {
       command: `npm run build && npm run start -- -p ${FULL}`,
       url: `http://localhost:${FULL}`,
-      env: { CATALOG_FIXTURE: fixture("products.json") },
+      env: { CATALOG_FIXTURE: fixture("products.json"), DIRECTORY_FIXTURE: fixture("directory") },
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,
     },
     {
       command: `npm run start -- -p ${EMPTY}`,
       url: `http://localhost:${EMPTY}`,
-      env: { CATALOG_FIXTURE: fixture("empty.json") },
+      env: { CATALOG_FIXTURE: fixture("empty.json"), DIRECTORY_FIXTURE: fixture("directory") },
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
     },

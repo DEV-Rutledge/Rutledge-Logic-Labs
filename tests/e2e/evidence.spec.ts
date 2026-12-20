@@ -11,6 +11,12 @@ const shots: [string, string][] = [
   ["product-source-only", "/p/no-release-yet"],
   ["not-found", "/p/does-not-exist"],
   ["empty", "http://localhost:3101/"],
+  ["tool-finder", "/tools"],
+  ["tool-finder-filtered", "/tools?for=restaurant"],
+  ["tool-page", "/tools/alpha-pay"],
+  ["tool-page-stale", "/tools/foxtrot-pay"],
+  ["question-page", "/ask/take-payments-unattended--market-vendor"],
+  ["questions-index", "/ask"],
 ];
 
 test.skip(!process.env.EVIDENCE, "evidence run only");
