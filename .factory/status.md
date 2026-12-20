@@ -1,8 +1,8 @@
 # Status: Rutledge Logic Labs catalog site
 stage: launch
 updated: 2026-12-20
-summary: Slices 1 to 5 done. Production is live on Vercel (rutledge-logic-labs.vercel.app) and shows the empty state, because no product repo is listed yet.
-next_action: List the first real product (Market Day, docs/product-repo-guide.md).
+summary: Catalog live at labs.rutledgelogic.com. First product Market Day released (v1.0.0, topic set). Open app button shipped (PR #8). Directory spec drafted.
+next_action: Approve the tool directory spec (.factory/directory/spec.md). Confirm Market Day appears on Labs after the hourly refresh.
 blocker: none
 
 ## History
@@ -22,3 +22,5 @@ blocker: none
 - 2026-12-19 build: users-endpoint fix merged (PR #7)
 - 2026-12-20 deploy: slice 5 confirmed. Vercel project, GITHUB_TOKEN (production and preview) and production deploy of main are in place
 - 2026-12-20 launch: labs.rutledgelogic.com verified in Vercel (DNS at Hostinger); Web Analytics on
+- 2026-12-20 launch: Market Day v1.0.0 released with topic rutledge-free; Open app button and CI check names merged (PR #8)
+- 2026-12-20 directory: spec drafted (.factory/directory/spec.md)
