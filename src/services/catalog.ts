@@ -74,8 +74,7 @@ export function summarizeReleases(
   if (latest && downloadName) {
     const asset = latest.assets.find((a) => a.name === downloadName);
     const allowed = `https://github.com/${OWNER}/${repo.name}/releases/download/`;
-    if (asset && asset.browser_download_url.startsWith(allowed))
-      downloadUrl = asset.browser_download_url;
+    if (asset && asset.browser_download_url.startsWith(allowed)) downloadUrl = asset.browser_download_url;
   }
   return { latestReleaseAt: latest?.published_at ?? null, totalDownloads, downloadUrl };
 }
@@ -143,10 +142,7 @@ export function topThree(products: Product[]): Product[] {
  * Anything else that goes wrong (GitHub down, rate limit, network) throws, so the caller keeps
  * serving the last good catalog instead of showing a partial one.
  */
-export async function loadCatalog(deps: {
-  github: GithubClient;
-  log?: Logger;
-}): Promise<Product[]> {
+export async function loadCatalog(deps: { github: GithubClient; log?: Logger }): Promise<Product[]> {
   const { github, log = console } = deps;
   const repos = (await github.listOrgRepos()).filter(isListable);
 

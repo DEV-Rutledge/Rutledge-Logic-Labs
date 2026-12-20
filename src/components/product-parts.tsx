@@ -25,21 +25,14 @@ export function Stats({ product }: { product: Product }) {
       )}
       {product.totalDownloads > 0 && (
         <li className="flex items-center gap-1" aria-label={`${product.totalDownloads} downloads`}>
-          <Download className="size-4" aria-hidden />{" "}
-          {product.totalDownloads.toLocaleString("en-US")}
+          <Download className="size-4" aria-hidden /> {product.totalDownloads.toLocaleString("en-US")}
         </li>
       )}
     </ul>
   );
 }
 
-export function ProductImage({
-  product,
-  priority = false,
-}: {
-  product: Product;
-  priority?: boolean;
-}) {
+export function ProductImage({ product, priority = false }: { product: Product; priority?: boolean }) {
   return (
     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-muted">
       {product.screenshotUrl ? (

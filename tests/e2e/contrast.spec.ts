@@ -23,12 +23,7 @@ async function measure(page: Page): Promise<Omit<Row, "page">[]> {
       const f = (c: number) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
       return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
     };
-    const hex = (c: number[]) =>
-      "#" +
-      c
-        .slice(0, 3)
-        .map((n) => n.toString(16).padStart(2, "0"))
-        .join("");
+    const hex = (c: number[]) => "#" + c.slice(0, 3).map((n) => n.toString(16).padStart(2, "0")).join("");
 
     const backdrop = (el: Element): number[] | "image" => {
       for (let e: Element | null = el; e; e = e.parentElement) {
@@ -47,8 +42,7 @@ async function measure(page: Page): Promise<Omit<Row, "page">[]> {
       const el = n.parentElement;
       if (!text || !el || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(el.tagName)) continue;
       const cs = getComputedStyle(el);
-      if (cs.visibility === "hidden" || cs.display === "none" || el.getClientRects().length === 0)
-        continue;
+      if (cs.visibility === "hidden" || cs.display === "none" || el.getClientRects().length === 0) continue;
       const bg = backdrop(el);
       if (bg === "image") continue; // text is never placed on the gradient (brand rule)
       const fgc = rgba(cs.color);
@@ -105,10 +99,7 @@ test("all text meets WCAG AA contrast (criterion 13)", async ({ page }, info) =>
       "",
       "| Text color | Background | Ratio | Needs | Runs | Example |",
       "|---|---|---|---|---|---|",
-      ...rows.map(
-        (r) =>
-          `| ${r.fg} | ${r.bg} | ${r.ratio} | ${r.need} | ${r.count} | ${r.text.replace(/\|/g, "/")} |`,
-      ),
+      ...rows.map((r) => `| ${r.fg} | ${r.bg} | ${r.ratio} | ${r.need} | ${r.count} | ${r.text.replace(/\|/g, "/")} |`),
       "",
       "Result: every text run passes.",
     ].join("\n");

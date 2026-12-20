@@ -92,14 +92,10 @@ export function createGithubClient(opts: { token?: string; fetchFn?: FetchFn } =
       try {
         res = await doFetch(url, { headers: { "User-Agent": headers["User-Agent"] }, ...cache });
       } catch (e) {
-        throw new GithubError(
-          `network error on manifest of ${repo.name}: ${(e as Error).message}`,
-          null,
-        );
+        throw new GithubError(`network error on manifest of ${repo.name}: ${(e as Error).message}`, null);
       }
       if (res.status === 404) return null;
-      if (!res.ok)
-        throw new GithubError(`GitHub ${res.status} on manifest of ${repo.name}`, res.status);
+      if (!res.ok) throw new GithubError(`GitHub ${res.status} on manifest of ${repo.name}`, res.status);
       const text = await res.text();
       return text.length > 20_000 ? "" : text; // oversize reads as invalid, not as an outage
     },

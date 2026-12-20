@@ -15,10 +15,7 @@ describe("github client", () => {
     const c = createGithubClient({ token: "t0k", fetchFn });
     await c.listOrgRepos();
     await c.getManifestText(repo("a"));
-    expect(seen[0]).toEqual({
-      url: expect.stringContaining("api.github.com/users/DEV-Rutledge/repos"),
-      auth: "Bearer t0k",
-    });
+    expect(seen[0]).toEqual({ url: expect.stringContaining("api.github.com/users/DEV-Rutledge/repos"), auth: "Bearer t0k" });
     expect(seen[1].auth).toBeNull();
   });
 

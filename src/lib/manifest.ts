@@ -45,12 +45,7 @@ export const manifestSchema = z.object({
   type: z.enum(PRODUCT_TYPES),
   pitch: z.string().trim().min(1).max(160),
   screenshot: screenshotPath.nullish().transform((v) => v ?? null),
-  download: z
-    .string()
-    .min(1)
-    .max(200)
-    .nullish()
-    .transform((v) => v ?? null),
+  download: z.string().min(1).max(200).nullish().transform((v) => v ?? null),
   app_url: appUrl.nullish().transform((v) => v ?? null),
   tags: z.array(tag).max(5).default([]),
 });

@@ -6,10 +6,7 @@ export function FollowLinks() {
     <ul className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Follow along">
       {FOLLOW_LINKS.map((l) => (
         <li key={l.href}>
-          <a
-            className="inline-flex min-h-11 items-center underline underline-offset-4"
-            href={l.href}
-          >
+          <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={l.href}>
             {l.label}
           </a>
         </li>
@@ -23,10 +20,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
     <header>
       <div className="band-dark px-5 py-12 md:py-16">
         <div className="mx-auto max-w-5xl">
-          <Link
-            href="/"
-            className="inline-flex min-h-11 items-center text-sm font-medium text-lavender"
-          >
+          <Link href="/" className="inline-flex min-h-11 items-center text-sm font-medium text-lavender">
             Rutledge Logic Labs
           </Link>
           {children}
