@@ -1,0 +1,39 @@
+{
+  "name": "Homegrown",
+  "slug": "homegrown",
+  "website": "https://findhomegrown.com",
+  "category": "online-ordering",
+  "audiences": [
+    "market-vendor",
+    "farm",
+    "homestead"
+  ],
+  "jobs": [
+    "take-payments-unattended",
+    "sell-online"
+  ],
+  "summary": "An ordering page for farm stands: customers scan a QR code to see what's in stock, pay, or pre-order for pickup, so you get a record of what sold.",
+  "pricing": {
+    "summary": "About $10/month billed yearly, plus card processing, according to the company's own app roundup.",
+    "from_usd_month": 10,
+    "free_plan": false,
+    "source_url": "https://findhomegrown.com/blog/best-apps-managing-farm-stand-2026",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [],
+  "free_options": [
+    {
+      "name": "Square payment links",
+      "url": "https://squareup.com",
+      "kind": "free-plan",
+      "note": "No monthly fee; a link per product gets you card payments and a sales record, without the stock page."
+    },
+    {
+      "name": "Venmo business QR code",
+      "url": "https://venmo.com",
+      "kind": "free-plan",
+      "note": "No monthly fee; takes payment but doesn't show products or stock."
+    }
+  ],
+  "updated_on": "2026-12-20"
+}

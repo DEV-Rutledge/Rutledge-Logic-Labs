@@ -144,7 +144,7 @@ describe("question pages (criterion 3)", () => {
     ]);
     expect(answerFor(q)).toBe(
       "I've checked 5 tools farmers market vendors use to take card payments at a self-serve stand. " +
-        "2 of them have a free plan with no monthly fee: Alpha Pay, Charlie Pay. " +
+        "2 of them have no monthly fee (per-sale fees may still apply): Alpha Pay, Charlie Pay. " +
         "The lowest published monthly price is $5 (Bravo Pay).",
     );
   });

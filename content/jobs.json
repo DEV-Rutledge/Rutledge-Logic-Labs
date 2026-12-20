@@ -1,7 +1,7 @@
 [
   {
     "id": "take-payments-unattended",
-    "phrase": "take card payments at a self-serve stand",
+    "phrase": "take card and phone payments at a self-serve stand",
     "intro": "An honor stand or unattended farm stand has no one at the register, so the usual card reader doesn't work. These are the ways sellers take card and phone payments when nobody is there: QR codes, payment links and phone apps customers already have."
   },
   {

@@ -1,8 +1,8 @@
 # Status: Rutledge Logic Labs catalog site
 stage: launch
 updated: 2026-12-20
-summary: Catalog live at labs.rutledgelogic.com. First product Market Day released (v1.0.0, topic set). Open app button shipped (PR #8). Directory spec drafted.
-next_action: Approve the tool directory spec (.factory/directory/spec.md). Confirm Market Day appears on Labs after the hourly refresh.
+summary: Catalog live with Market Day. Tool Finder pages merged (PR #10). Slice 3 adds the agent routine and the first 6 entries (self-serve stand payments).
+next_action: Merge the slice 3 PR before Monday 12:32 UTC, when the first scheduled research run fires.
 blocker: none
 
 ## History
@@ -24,3 +24,5 @@ blocker: none
 - 2026-12-20 launch: labs.rutledgelogic.com verified in Vercel (DNS at Hostinger); Web Analytics on
 - 2026-12-20 launch: Market Day v1.0.0 released with topic rutledge-free; Open app button and CI check names merged (PR #8)
 - 2026-12-20 directory: spec drafted (.factory/directory/spec.md)
+- 2026-12-20 directory: slices 1 and 2 merged (PR #10)
+- 2026-12-20 directory: slice 3, routine + queue + first 6 entries; slice 4, weekly Monday research run scheduled

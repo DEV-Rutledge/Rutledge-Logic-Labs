@@ -11,9 +11,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      # The weekly agent works on directory/* branches and may only change content/ (directory spec, criterion 8).
+      # The weekly agent's PRs (directory/* branches or titles starting "Directory:") may only change content/ (directory spec, criterion 8).
       - name: Directory PRs only touch content/
-        if: startsWith(github.head_ref, 'directory/')
+        if: startsWith(github.head_ref, 'directory/') || startsWith(github.event.pull_request.title, 'Directory:')
         run: |
           outside=$(git diff --name-only HEAD^1 HEAD | grep -v '^content/' || true)
           if [ -n "$outside" ]; then
