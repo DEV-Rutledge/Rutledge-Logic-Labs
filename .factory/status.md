@@ -1,8 +1,8 @@
 # Status: Rutledge Logic Labs catalog site
-stage: prove
-updated: 2026-12-19
-summary: Slices 1 to 3 merged. Slice 4 (prove) built on branch build/prove: screenshots, contrast report, analytics, all checks green.
-next_action: Itz merges the slice 4 PR. Then slice 5 (preview deploy) uses .factory/human-checklist.md.
+stage: launch
+updated: 2026-12-20
+summary: Slices 1 to 5 done. Production is live on Vercel (rutledge-logic-labs.vercel.app) and shows the empty state, because no product repo is listed yet.
+next_action: List the first real product (docs/product-repo-guide.md), then add labs.rutledgelogic.com in Vercel and DNS.
 blocker: none
 
 ## History
@@ -19,3 +19,5 @@ blocker: none
 - 2026-12-19 build: slice 3 catalog UI complete, PR opened
 - 2026-12-19 build: slice 3 merged
 - 2026-12-19 prove: slice 4 complete (screenshots, contrast report, analytics), PR opened
+- 2026-12-19 build: users-endpoint fix merged (PR #7)
+- 2026-12-20 deploy: slice 5 confirmed. Vercel project, GITHUB_TOKEN (production and preview) and production deploy of main are in place

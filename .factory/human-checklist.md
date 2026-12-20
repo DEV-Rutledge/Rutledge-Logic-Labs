@@ -2,13 +2,13 @@
 Nothing here blocks building. Claude keeps this list current as slices land. Tick items off as you go.
 
 ## A. Before the site can go live (about 20 minutes)
-- [ ] **1. GitHub token.** github.com, Settings, Developer settings, Fine-grained tokens, Generate.
+- [x] **1. GitHub token.** github.com, Settings, Developer settings, Fine-grained tokens, Generate.
   Resource owner: DEV-Rutledge. Repository access: All public repositories. Permissions: none beyond the read-only defaults. Expiry: pick a date and put it in your calendar.
   Keep it out of chat and out of any file.
-- [ ] **2. Vercel project.** Add New Project, import DEV-Rutledge/Rutledge-Logic-Labs. Framework: Next.js (auto). Production branch: `main`.
-- [ ] **3. Env var.** In that Vercel project: Settings, Environment Variables, add `GITHUB_TOKEN` (Production and Preview) with the token from step 1.
+- [x] **2. Vercel project.** Add New Project, import DEV-Rutledge/Rutledge-Logic-Labs. Framework: Next.js (auto). Production branch: `main`.
+- [x] **3. Env var.** In that Vercel project: Settings, Environment Variables, add `GITHUB_TOKEN` (Production and Preview) with the token from step 1.
 - [ ] **4. Web Analytics.** Vercel project, Analytics tab, Enable. (The site only loads the script on Vercel, and it uses no cookies.)
-- [ ] **5. Check the preview URL.** The home page should show "The first tools are on the way" until a real product exists.
+- [x] **5. Check the preview URL.** The home page should show "The first tools are on the way" until a real product exists.
 
 ## B. Repo settings on GitHub (about 5 minutes)
 - [ ] **6. Protect `main`:** Settings, Rules, require a pull request and the `ci` and `secret-scan` checks.
