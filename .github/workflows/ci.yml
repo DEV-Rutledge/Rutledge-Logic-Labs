@@ -9,6 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      # The weekly agent works on directory/* branches and may only change content/ (directory spec, criterion 8).
+      - name: Directory PRs only touch content/
+        if: startsWith(github.head_ref, 'directory/')
+        run: |
+          outside=$(git diff --name-only HEAD^1 HEAD | grep -v '^content/' || true)
+          if [ -n "$outside" ]; then
+            echo "A directory/* PR may only change files under content/. These are outside it:"
+            echo "$outside"
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 24

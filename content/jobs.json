@@ -1,0 +1,22 @@
+[
+  {
+    "id": "take-payments-unattended",
+    "phrase": "take card payments at a self-serve stand",
+    "intro": "An honor stand or unattended farm stand has no one at the register, so the usual card reader doesn't work. These are the ways sellers take card and phone payments when nobody is there: QR codes, payment links and phone apps customers already have."
+  },
+  {
+    "id": "take-card-payments",
+    "phrase": "take card payments",
+    "intro": "Card readers, tap-to-pay on a phone, and the fees that come with them."
+  },
+  {
+    "id": "sell-online",
+    "phrase": "sell online",
+    "intro": "Online stores, pre-orders and pickup scheduling for small food and farm sellers."
+  },
+  {
+    "id": "track-sales",
+    "phrase": "track sales",
+    "intro": "Keeping a running count of what sold, for how much, and how people paid."
+  }
+]

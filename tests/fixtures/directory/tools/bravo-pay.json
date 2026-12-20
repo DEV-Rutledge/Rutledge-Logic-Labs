@@ -1,0 +1,39 @@
+{
+  "name": "Bravo Pay",
+  "slug": "bravo-pay",
+  "website": "https://bravo-pay.example.com",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor",
+    "farm"
+  ],
+  "jobs": [
+    "take-payments-unattended"
+  ],
+  "summary": "Customers scan a printed code and pay from their own phone.",
+  "pricing": {
+    "summary": "Free plan; card fees per sale",
+    "from_usd_month": 5,
+    "free_plan": false,
+    "source_url": "https://example.com/pricing",
+    "checked_on": "2026-12-01"
+  },
+  "owners_say": [
+    {
+      "point": "Vendors like that customers already have the app.",
+      "tone": "likes",
+      "source_url": "https://example.com/thread",
+      "source_kind": "forum",
+      "date": "2026-11-01"
+    }
+  ],
+  "free_options": [
+    {
+      "name": "Market Day",
+      "url": "https://marketday.rutledgelogic.com",
+      "kind": "rutledge",
+      "note": "Free tally for your booth."
+    }
+  ],
+  "updated_on": "2026-12-01"
+}
