@@ -70,6 +70,10 @@ const pages: [string, string][] = [
   ["product", "/p/patterns-plugin"],
   ["empty", "http://localhost:3101/"],
   ["not found", "/p/nope"],
+  ["tool finder", "/tools"],
+  ["tool page", "/tools/alpha-pay"],
+  ["stale tool page", "/tools/foxtrot-pay"],
+  ["question page", "/ask/take-payments-unattended--market-vendor"],
 ];
 
 test("all text meets WCAG AA contrast (criterion 13)", async ({ page }, info) => {

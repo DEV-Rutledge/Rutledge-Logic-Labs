@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Rutledge Logic Labs",
   description: "Free, open-source tools Ryan builds and gives away.",
 };

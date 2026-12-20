@@ -126,9 +126,13 @@ export function loadDirectory(root: string, today = new Date().toISOString().sli
 }
 
 let cached: Directory | null = null;
-/** The site's directory, read once per server instance. */
+/**
+ * The site's directory, read once per server instance.
+ * Test hook: DIRECTORY_FIXTURE=<content root> replaces content/. Ignored on Vercel.
+ */
 export function getDirectory(): Directory {
-  cached ??= loadDirectory(path.join(process.cwd(), "content"));
+  const fixture = process.env.DIRECTORY_FIXTURE && !process.env.VERCEL ? process.env.DIRECTORY_FIXTURE : null;
+  cached ??= loadDirectory(fixture ?? path.join(process.cwd(), "content"));
   return cached;
 }
 

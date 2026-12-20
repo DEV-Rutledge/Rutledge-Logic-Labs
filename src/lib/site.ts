@@ -1,4 +1,6 @@
 export const RUTLEDGE_URL = "https://rutledgelogic.com";
+export const SITE_URL = "https://labs.rutledgelogic.com";
+export const REPO_URL = "https://github.com/DEV-Rutledge/Rutledge-Logic-Labs";
 export const GITHUB_ORG_URL = "https://github.com/DEV-Rutledge";
 
 /** "Follow along" links. Add Rutledge Logic's social accounts here once Ryan confirms the URLs. */
