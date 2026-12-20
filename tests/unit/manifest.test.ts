@@ -15,6 +15,25 @@ describe("manifest schema", () => {
     expect(r).toMatchObject({ screenshot: null, download: null, tags: [] });
   });
 
+  it("accepts an https app_url on rutledgelogic.com and defaults it to null", () => {
+    expect(manifestSchema.parse({ name: "A", type: "app", pitch: "p" }).app_url).toBeNull();
+    for (const u of ["https://marketday.rutledgelogic.com", "https://rutledgelogic.com/tools/x"]) {
+      expect(parse({ app_url: u }).success).toBe(true);
+    }
+  });
+
+  it.each([
+    "http://marketday.rutledgelogic.com",
+    "https://evil.example",
+    "https://rutledgelogic.com.evil.example",
+    "https://evilrutledgelogic.com",
+    "https://user:pw@marketday.rutledgelogic.com",
+    "javascript:alert(1)",
+    "not a url",
+  ])("rejects app_url %s", (u) => {
+    expect(parse({ app_url: u }).success).toBe(false);
+  });
+
   it("ignores unknown fields", () => {
     expect(parse({ somethingNew: 1 }).success).toBe(true);
   });

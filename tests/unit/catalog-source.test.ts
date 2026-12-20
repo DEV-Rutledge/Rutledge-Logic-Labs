@@ -34,7 +34,10 @@ describe("createCatalogSource (criterion 4)", () => {
   });
 
   it("throws only when there has never been a good copy", async () => {
-    const get = createCatalogSource({ load: vi.fn().mockRejectedValue(new Error("down")), log: { warn: vi.fn() } });
+    const get = createCatalogSource({
+      load: vi.fn().mockRejectedValue(new Error("down")),
+      log: { warn: vi.fn() },
+    });
     await expect(get()).rejects.toThrow("down");
   });
 

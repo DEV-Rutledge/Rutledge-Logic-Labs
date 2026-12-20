@@ -18,7 +18,9 @@ export function repo(name: string, over: Partial<GithubRepo> = {}): GithubRepo {
 
 export function release(
   repoName: string,
-  over: Partial<Omit<GithubRelease, "assets">> & { assets?: { name: string; count: number }[] } = {},
+  over: Partial<Omit<GithubRelease, "assets">> & {
+    assets?: { name: string; count: number }[];
+  } = {},
 ): GithubRelease {
   const { assets = [], ...rest } = over;
   return {

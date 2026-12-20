@@ -15,7 +15,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <>
       <SiteHeader>
-        <h1 className="mt-3 text-4xl font-semibold md:text-5xl">Free tools I built, in the open.</h1>
+        <h1 className="mt-3 text-4xl font-semibold md:text-5xl">
+          Free tools I built, in the open.
+        </h1>
         <p className="mt-4 max-w-prose text-lg text-muted-foreground">
           I&apos;m Ryan. I build software for small businesses, and sometimes the tools I make along
           the way are worth giving away. Download them, read the code, use them however you like.
@@ -44,7 +46,10 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/">["searchP
         </h2>
         <p className="mt-2 max-w-prose">
           I can&apos;t reach GitHub right now. Try again in a few minutes, or{" "}
-          <a className="font-medium text-primary underline underline-offset-4" href="https://github.com/DEV-Rutledge">
+          <a
+            className="font-medium text-primary underline underline-offset-4"
+            href="https://github.com/DEV-Rutledge"
+          >
             browse the source on GitHub
           </a>
           .

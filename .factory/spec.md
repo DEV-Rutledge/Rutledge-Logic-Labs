@@ -52,6 +52,7 @@ labs.rutledgelogic.com (Next.js on Vercel, cached server-side)
 | `pitch` | string | 1 to 160 characters, plain text (never rendered as HTML) |
 | `screenshot` | string | path inside the same repo, `.png`, `.jpg` or `.webp`, under 1 MB |
 | `download` | string or null | exact Release asset name, or `null` for source-only tools |
+| `app_url` | string or null | optional, `https://` on rutledgelogic.com or a subdomain; adds an **Open app** button before Download (added 2026-12-20) |
 | `tags` | string[] | 0 to 5 items, lowercase, 1 to 24 characters each |
 
 Unknown fields are ignored. A repo with an invalid or missing manifest is left out of the catalog and logged, so one bad repo can't break the others.

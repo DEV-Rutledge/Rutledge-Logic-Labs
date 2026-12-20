@@ -51,7 +51,8 @@ async function loadFixture(path: string): Promise<Product[]> {
   return sortGrid(JSON.parse(await readFile(path, "utf8")) as Product[]);
 }
 
-const fixture = process.env.CATALOG_FIXTURE && !process.env.VERCEL ? process.env.CATALOG_FIXTURE : null;
+const fixture =
+  process.env.CATALOG_FIXTURE && !process.env.VERCEL ? process.env.CATALOG_FIXTURE : null;
 
 export const getCatalog = createCatalogSource({
   load: fixture

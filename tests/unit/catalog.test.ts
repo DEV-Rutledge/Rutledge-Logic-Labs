@@ -45,8 +45,14 @@ describe("parseManifest (criterion 3)", () => {
 describe("summarizeReleases (criterion 6)", () => {
   const r = repo("tool");
   it("links the named asset on the latest Release", () => {
-    const s = summarizeReleases(r, [release("tool", { assets: [{ name: "sample.zip", count: 5 }] })], "sample.zip");
-    expect(s.downloadUrl).toBe("https://github.com/DEV-Rutledge/tool/releases/download/v1/sample.zip");
+    const s = summarizeReleases(
+      r,
+      [release("tool", { assets: [{ name: "sample.zip", count: 5 }] })],
+      "sample.zip",
+    );
+    expect(s.downloadUrl).toBe(
+      "https://github.com/DEV-Rutledge/tool/releases/download/v1/sample.zip",
+    );
     expect(s.totalDownloads).toBe(5);
   });
   it("has no download when download is null or the asset is missing", () => {
@@ -56,8 +62,14 @@ describe("summarizeReleases (criterion 6)", () => {
   });
   it("only matches the asset on the latest Release, not an older one", () => {
     const rel = [
-      release("tool", { published_at: "2026-12-01T00:00:00Z", assets: [{ name: "sample.zip", count: 9 }] }),
-      release("tool", { published_at: "2026-12-12T00:00:00Z", assets: [{ name: "new.zip", count: 1 }] }),
+      release("tool", {
+        published_at: "2026-12-01T00:00:00Z",
+        assets: [{ name: "sample.zip", count: 9 }],
+      }),
+      release("tool", {
+        published_at: "2026-12-12T00:00:00Z",
+        assets: [{ name: "new.zip", count: 1 }],
+      }),
     ];
     const s = summarizeReleases(r, rel, "sample.zip");
     expect(s.downloadUrl).toBeNull();
@@ -88,6 +100,7 @@ const p = (name: string, over: Partial<Product> = {}): Product => ({
   tags: [],
   screenshotUrl: null,
   downloadUrl: null,
+  appUrl: null,
   stars: 0,
   totalDownloads: 0,
   latestReleaseAt: null,
@@ -107,7 +120,9 @@ describe("sortGrid (criterion 17)", () => {
   });
   it("breaks ties by name", () => {
     const t = "2026-03-01T00:00:00Z";
-    expect(sortGrid([p("b", { latestReleaseAt: t }), p("a", { latestReleaseAt: t })]).map((x) => x.name)).toEqual(["a", "b"]);
+    expect(
+      sortGrid([p("b", { latestReleaseAt: t }), p("a", { latestReleaseAt: t })]).map((x) => x.name),
+    ).toEqual(["a", "b"]);
   });
 });
 
@@ -116,7 +131,13 @@ describe("topThree (criterion 17)", () => {
     ["a", "b", "c", "d"].map((n) => p(n, over[n] ?? {}));
 
   it("is empty with fewer than four listed products", () => {
-    expect(topThree([p("a", { totalDownloads: 9 }), p("b", { totalDownloads: 8 }), p("c", { totalDownloads: 7 })])).toEqual([]);
+    expect(
+      topThree([
+        p("a", { totalDownloads: 9 }),
+        p("b", { totalDownloads: 8 }),
+        p("c", { totalDownloads: 7 }),
+      ]),
+    ).toEqual([]);
   });
   it("ranks by downloads, then stars, then name", () => {
     const top = topThree(
@@ -160,7 +181,9 @@ describe("loadCatalog", () => {
     });
     expect(catalog.map((x) => x.repo)).toEqual(["a"]);
     expect(catalog[0]).toMatchObject({ name: "Tool a", stars: 2, totalDownloads: 4 });
-    expect(catalog[0].screenshotUrl).toBe("https://raw.githubusercontent.com/DEV-Rutledge/a/main/docs/shot.png");
+    expect(catalog[0].screenshotUrl).toBe(
+      "https://raw.githubusercontent.com/DEV-Rutledge/a/main/docs/shot.png",
+    );
     expect(warn).toHaveBeenCalledTimes(2);
     expect(warn.mock.calls.join(" ")).not.toMatch(/at .*\.ts/); // no stack traces
   });
@@ -179,7 +202,10 @@ describe("loadCatalog", () => {
   });
 
   it("throws when GitHub fails, so the caller keeps the last good catalog (criterion 4)", async () => {
-    const github = fakeGithub({ repos: [], failOrgList: new GithubError("GitHub 403 on /orgs", 403) });
+    const github = fakeGithub({
+      repos: [],
+      failOrgList: new GithubError("GitHub 403 on /orgs", 403),
+    });
     await expect(loadCatalog({ github, log: silent })).rejects.toThrow("GitHub 403");
   });
 
@@ -200,6 +226,11 @@ describe("loadCatalog", () => {
 describe("buildProduct", () => {
   it("has no screenshot or download when the manifest omits them", () => {
     const m = parseManifest(JSON.stringify({ name: "A", type: "widget", pitch: "p" }))!;
-    expect(buildProduct(repo("a"), m, [])).toMatchObject({ screenshotUrl: null, downloadUrl: null, latestReleaseAt: null });
+    expect(buildProduct(repo("a"), m, [])).toMatchObject({
+      screenshotUrl: null,
+      downloadUrl: null,
+      appUrl: null,
+      latestReleaseAt: null,
+    });
   });
 });

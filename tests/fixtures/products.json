@@ -11,7 +11,8 @@
     "stars": 12,
     "totalDownloads": 340,
     "latestReleaseAt": "2026-12-15T00:00:00Z",
-    "pushedAt": "2026-12-15T00:00:00Z"
+    "pushedAt": "2026-12-15T00:00:00Z",
+    "appUrl": null
   },
   {
     "repo": "patterns-plugin",
@@ -25,7 +26,8 @@
     "stars": 4,
     "totalDownloads": 120,
     "latestReleaseAt": "2026-12-10T00:00:00Z",
-    "pushedAt": "2026-12-10T00:00:00Z"
+    "pushedAt": "2026-12-10T00:00:00Z",
+    "appUrl": null
   },
   {
     "repo": "order-board-widget",
@@ -39,7 +41,8 @@
     "stars": 0,
     "totalDownloads": 15,
     "latestReleaseAt": "2026-12-12T00:00:00Z",
-    "pushedAt": "2026-12-12T00:00:00Z"
+    "pushedAt": "2026-12-12T00:00:00Z",
+    "appUrl": null
   },
   {
     "repo": "lead-tracker",
@@ -53,7 +56,8 @@
     "stars": 1,
     "totalDownloads": 40,
     "latestReleaseAt": "2026-12-18T00:00:00Z",
-    "pushedAt": "2026-12-18T00:00:00Z"
+    "pushedAt": "2026-12-18T00:00:00Z",
+    "appUrl": "https://leads.rutledgelogic.com"
   },
   {
     "repo": "no-release-yet",
@@ -67,6 +71,7 @@
     "stars": 0,
     "totalDownloads": 0,
     "latestReleaseAt": null,
-    "pushedAt": "2026-12-19T00:00:00Z"
+    "pushedAt": "2026-12-19T00:00:00Z",
+    "appUrl": null
   }
 ]

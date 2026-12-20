@@ -19,6 +19,8 @@ export interface Product {
   screenshotUrl: string | null;
   /** Release asset link, or null (source-only, or the asset isn't on the latest Release). */
   downloadUrl: string | null;
+  /** Hosted copy of the tool (manifest app_url), or null. */
+  appUrl: string | null;
   stars: number;
   totalDownloads: number;
   latestReleaseAt: string | null;
@@ -72,7 +74,8 @@ export function summarizeReleases(
   if (latest && downloadName) {
     const asset = latest.assets.find((a) => a.name === downloadName);
     const allowed = `https://github.com/${OWNER}/${repo.name}/releases/download/`;
-    if (asset && asset.browser_download_url.startsWith(allowed)) downloadUrl = asset.browser_download_url;
+    if (asset && asset.browser_download_url.startsWith(allowed))
+      downloadUrl = asset.browser_download_url;
   }
   return { latestReleaseAt: latest?.published_at ?? null, totalDownloads, downloadUrl };
 }
@@ -96,6 +99,7 @@ export function buildProduct(
     tags: manifest.tags,
     screenshotUrl: manifest.screenshot ? screenshotUrl(repo, manifest.screenshot) : null,
     downloadUrl,
+    appUrl: manifest.app_url,
     stars: repo.stargazers_count,
     totalDownloads,
     latestReleaseAt,
@@ -139,7 +143,10 @@ export function topThree(products: Product[]): Product[] {
  * Anything else that goes wrong (GitHub down, rate limit, network) throws, so the caller keeps
  * serving the last good catalog instead of showing a partial one.
  */
-export async function loadCatalog(deps: { github: GithubClient; log?: Logger }): Promise<Product[]> {
+export async function loadCatalog(deps: {
+  github: GithubClient;
+  log?: Logger;
+}): Promise<Product[]> {
   const { github, log = console } = deps;
   const repos = (await github.listOrgRepos()).filter(isListable);
 
