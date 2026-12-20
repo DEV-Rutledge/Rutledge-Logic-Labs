@@ -1,0 +1,28 @@
+{
+  "name": "Stripe Payment Links",
+  "slug": "stripe-payment-links",
+  "website": "https://stripe.com",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor",
+    "farm",
+    "homestead",
+    "home-vendor",
+    "caterer"
+  ],
+  "jobs": [
+    "take-payments-unattended",
+    "take-card-payments"
+  ],
+  "summary": "Create a link for a product or a pay-what-you-owe amount and download its QR code from the dashboard. The QR code doesn't expire unless you turn the link off.",
+  "pricing": {
+    "summary": "Links are free to create; card payments start at 2.9% + 30¢ per successful charge.",
+    "from_usd_month": null,
+    "free_plan": true,
+    "source_url": "https://stripe.com/payments/payment-links",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [],
+  "free_options": [],
+  "updated_on": "2026-12-20"
+}

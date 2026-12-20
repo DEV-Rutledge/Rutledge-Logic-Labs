@@ -61,7 +61,7 @@ export default async function QuestionPage({ params }: PageProps<"/ask/[slug]">)
 
           <section aria-labelledby="compare">
             <h2 id="compare" className="text-xl font-semibold">
-              The options, free plans first
+              The options, no-monthly-fee first
             </h2>
             <ol className="mt-3 flex flex-col gap-3">
               {q.tools.map((t) => (

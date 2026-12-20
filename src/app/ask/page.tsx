@@ -17,7 +17,7 @@ export default function AskIndex() {
         <h1 className="mt-3 text-4xl font-semibold md:text-5xl">Questions answered</h1>
         <p className="mt-4 max-w-prose text-lg text-muted-foreground">
           Each answer is built from at least {QUESTION_THRESHOLD} tools I&apos;ve checked, with the
-          free options first.
+          no-monthly-fee options first.
         </p>
       </SiteHeader>
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10">

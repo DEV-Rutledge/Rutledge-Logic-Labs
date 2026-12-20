@@ -1,0 +1,42 @@
+{
+  "name": "Square payment links (Free plan)",
+  "slug": "square-payment-links",
+  "website": "https://squareup.com",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor",
+    "farm",
+    "homestead",
+    "home-vendor"
+  ],
+  "jobs": [
+    "take-payments-unattended",
+    "take-card-payments"
+  ],
+  "summary": "Make a payment link, print its QR code at the stand, and customers pay by card on their own phone. Sales land in the same Square account as your market-day reader.",
+  "pricing": {
+    "summary": "Square Free has no monthly fee. Payment links are listed at 3.3% + 30¢ per sale; tapped or dipped cards on a reader are lower.",
+    "from_usd_month": null,
+    "free_plan": true,
+    "source_url": "https://squareup.com/help/article/6109-fees-and-payments-faqs",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [
+    {
+      "point": "A farm stand that takes cards through a Square QR code warns customers they may need to walk toward the road to get enough signal to pay.",
+      "tone": "mixed",
+      "source_url": "https://www.spiritedrootsfarm.com/general-7",
+      "source_kind": "other",
+      "date": "2026-12-20"
+    }
+  ],
+  "free_options": [
+    {
+      "name": "Venmo business QR code",
+      "url": "https://venmo.com",
+      "kind": "free-plan",
+      "note": "No monthly fee and a lower per-payment rate, but customers need the Venmo app."
+    }
+  ],
+  "updated_on": "2026-12-20"
+}

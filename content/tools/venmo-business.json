@@ -1,0 +1,41 @@
+{
+  "name": "Venmo business profile",
+  "slug": "venmo-business",
+  "website": "https://venmo.com",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor",
+    "farm",
+    "homestead",
+    "home-vendor"
+  ],
+  "jobs": [
+    "take-payments-unattended"
+  ],
+  "summary": "Print your business profile's QR code and tape it to the stand. Customers scan it and pay from the Venmo app they already have.",
+  "pricing": {
+    "summary": "No monthly fee. Payments to a business profile or its QR code are listed at 1.9% + $0.10 each.",
+    "from_usd_month": null,
+    "free_plan": true,
+    "source_url": "https://www.nerdwallet.com/article/small-business/venmo-business",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [
+    {
+      "point": "A Wyoming honor stand runs on a cash box plus a posted Venmo QR code; the owner says about 6 in 10 customers pay by Venmo and the rest in cash.",
+      "tone": "likes",
+      "source_url": "https://cowboystatedaily.com/2025/08/16/tiny-worland-roadside-farm-stand-grows-a-huge-following/",
+      "source_kind": "news",
+      "date": "2025-08-16"
+    },
+    {
+      "point": "A plain QR code only shows an amount, not what was bought, and with nobody at the stand you can't check a payment screen. This point comes from a company that sells a checkout app.",
+      "tone": "dislikes",
+      "source_url": "https://www.tallytill.com/resources/self-serve-farm-stand-checkout-get-paid-customers-don-t-carry-cash",
+      "source_kind": "vendor",
+      "date": "2026-12-20"
+    }
+  ],
+  "free_options": [],
+  "updated_on": "2026-12-20"
+}

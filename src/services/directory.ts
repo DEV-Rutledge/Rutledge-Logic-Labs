@@ -185,7 +185,7 @@ export function answerFor(q: Question): string {
   const parts = [`I've checked ${n} tools ${AUDIENCE_LABELS[q.audience].plural} use to ${q.job.phrase}.`];
   if (free.length) {
     parts.push(
-      `${free.length} of them have a free plan with no monthly fee: ${free.map((t) => t.name).join(", ")}.`,
+      `${free.length} of them have no monthly fee (per-sale fees may still apply): ${free.map((t) => t.name).join(", ")}.`,
     );
   }
   if (priced[0]) {

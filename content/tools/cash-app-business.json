@@ -1,0 +1,33 @@
+{
+  "name": "Cash App for Business",
+  "slug": "cash-app-business",
+  "website": "https://cash.app",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor",
+    "farm",
+    "homestead",
+    "home-vendor"
+  ],
+  "jobs": [
+    "take-payments-unattended"
+  ],
+  "summary": "A free business account with its own $cashtag and QR code. Customers with Cash App scan and pay; no card reader needed.",
+  "pricing": {
+    "summary": "Free account. Cash App's help center lists 2.6% + $0.15 per business payment since June 1, 2025 (many older guides still say 2.75%).",
+    "from_usd_month": null,
+    "free_plan": true,
+    "source_url": "https://cash.app/help/6521-cash-app-for-business-fees",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [],
+  "free_options": [
+    {
+      "name": "Venmo business QR code",
+      "url": "https://venmo.com",
+      "kind": "free-plan",
+      "note": "Lower listed rate per payment; pick whichever app your customers use more."
+    }
+  ],
+  "updated_on": "2026-12-20"
+}

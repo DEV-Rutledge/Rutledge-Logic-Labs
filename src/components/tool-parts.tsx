@@ -14,7 +14,7 @@ export function formatDay(iso: string): string {
 
 export function priceLine(t: ToolEntry): string {
   const from = t.pricing.from_usd_month;
-  if (t.pricing.free_plan) return from ? `Free plan · paid from $${from}/mo` : "Free plan";
+  if (t.pricing.free_plan) return from ? `No monthly fee · paid plans from $${from}/mo` : "No monthly fee";
   return from ? `From $${from}/mo` : "See pricing";
 }
 

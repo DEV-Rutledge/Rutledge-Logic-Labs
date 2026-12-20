@@ -1,0 +1,27 @@
+{
+  "name": "PayPal QR code payments",
+  "slug": "paypal-qr-codes",
+  "website": "https://www.paypal.com",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor",
+    "farm",
+    "homestead",
+    "home-vendor"
+  ],
+  "jobs": [
+    "take-payments-unattended",
+    "take-card-payments"
+  ],
+  "summary": "A business account can show a QR code that customers scan to pay with PayPal, Venmo or a card. Useful when you already sell online through PayPal.",
+  "pricing": {
+    "summary": "No monthly fee. PayPal's fee page lists QR code payments at 2.29% plus a fixed fee; check the page for the fixed amount in your country.",
+    "from_usd_month": null,
+    "free_plan": true,
+    "source_url": "https://paypal.com/merchantfees",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [],
+  "free_options": [],
+  "updated_on": "2026-12-20"
+}
