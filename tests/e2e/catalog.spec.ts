@@ -54,6 +54,17 @@ test.describe("catalog home", () => {
     await expect(sourceOnly.getByRole("link", { name: "View source" })).toBeVisible();
   });
 
+  test("Open app leads when a tool is hosted", async ({ page }) => {
+    await page.goto("/");
+    const hosted = page.locator("section[aria-labelledby=all] article", { hasText: "Lead Tracker" });
+    await expect(hosted.getByRole("link", { name: "Open app" })).toHaveAttribute(
+      "href",
+      "https://leads.rutledgelogic.com",
+    );
+    const kit = page.locator("section[aria-labelledby=all] article", { hasText: "Factory Starter Kit" });
+    await expect(kit.getByRole("link", { name: "Open app" })).toHaveCount(0);
+  });
+
   test("tap targets are at least 44px", async ({ page }) => {
     await page.goto("/");
     const targets = page.locator("main a[href], nav[aria-label='Filter by type'] a");

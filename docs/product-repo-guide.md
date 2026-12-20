@@ -19,6 +19,7 @@ A repo that fails any of these is left out. A bad manifest is skipped and logged
   "pitch": "An order board you can drop on any page.",
   "screenshot": "docs/screenshot.png",
   "download": "order-board-widget.zip",
+  "app_url": "https://orderboard.rutledgelogic.com",
   "tags": ["orders", "widget"]
 }
 ```
@@ -30,6 +31,7 @@ A repo that fails any of these is left out. A bad manifest is skipped and logged
 | `pitch` | 1 to 160 characters, plain text (HTML is shown as text, never run) |
 | `screenshot` | Optional. A path inside the repo ending in `.png`, `.jpg` or `.webp`. No `..`, no leading `/`, no URLs. |
 | `download` | Optional. The exact name of a file on the **latest** Release, or leave it out for a source-only tool |
+| `app_url` | Optional. Where a hosted copy runs. Must be `https://` on `rutledgelogic.com` or a subdomain. Adds an **Open app** button, shown first, because phones can't use a zip. |
 | `tags` | Optional. Up to 5, lowercase, 1 to 24 characters each |
 
 ## Every product repo should also have

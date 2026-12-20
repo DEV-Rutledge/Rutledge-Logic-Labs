@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Download, Star } from "lucide-react";
+import { Download, ExternalLink, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { RUTLEDGE_URL, TYPE_LABELS } from "@/lib/site";
@@ -57,15 +57,27 @@ export function ProductImage({ product, priority = false }: { product: Product; 
   );
 }
 
-/** Download only when the latest Release has the asset. View source is always there. */
+/**
+ * Open app when the tool is hosted (it leads, since phones can't use a zip). Download only when
+ * the latest Release has the asset. View source is always there.
+ */
 export function ProductActions({ product }: { product: Product }) {
   return (
     <div className="flex flex-wrap gap-3">
+      {product.appUrl && (
+        <a
+          href={product.appUrl}
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ variant: "default" }))}
+        >
+          <ExternalLink aria-hidden /> Open app
+        </a>
+      )}
       {product.downloadUrl && (
         <a
           href={product.downloadUrl}
           rel="noopener noreferrer"
-          className={cn(buttonVariants({ variant: "default" }))}
+          className={cn(buttonVariants({ variant: product.appUrl ? "outline" : "default" }))}
         >
           <Download aria-hidden /> Download
         </a>

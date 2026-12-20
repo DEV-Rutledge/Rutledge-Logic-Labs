@@ -88,6 +88,7 @@ const p = (name: string, over: Partial<Product> = {}): Product => ({
   tags: [],
   screenshotUrl: null,
   downloadUrl: null,
+  appUrl: null,
   stars: 0,
   totalDownloads: 0,
   latestReleaseAt: null,
@@ -200,6 +201,6 @@ describe("loadCatalog", () => {
 describe("buildProduct", () => {
   it("has no screenshot or download when the manifest omits them", () => {
     const m = parseManifest(JSON.stringify({ name: "A", type: "widget", pitch: "p" }))!;
-    expect(buildProduct(repo("a"), m, [])).toMatchObject({ screenshotUrl: null, downloadUrl: null, latestReleaseAt: null });
+    expect(buildProduct(repo("a"), m, [])).toMatchObject({ screenshotUrl: null, downloadUrl: null, appUrl: null, latestReleaseAt: null });
   });
 });

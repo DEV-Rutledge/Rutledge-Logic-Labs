@@ -19,6 +19,8 @@ export interface Product {
   screenshotUrl: string | null;
   /** Release asset link, or null (source-only, or the asset isn't on the latest Release). */
   downloadUrl: string | null;
+  /** Hosted copy of the tool (manifest app_url), or null. */
+  appUrl: string | null;
   stars: number;
   totalDownloads: number;
   latestReleaseAt: string | null;
@@ -96,6 +98,7 @@ export function buildProduct(
     tags: manifest.tags,
     screenshotUrl: manifest.screenshot ? screenshotUrl(repo, manifest.screenshot) : null,
     downloadUrl,
+    appUrl: manifest.app_url,
     stars: repo.stargazers_count,
     totalDownloads,
     latestReleaseAt,
