@@ -9,9 +9,11 @@ type Loose = Record<string, any>;
 import {
   answerFor,
   checkEntry,
+  checkJobs,
   ContentError,
   isStale,
   loadDirectory,
+  ownTools,
   questions,
   sortTools,
 } from "@/services/directory";
@@ -145,8 +147,35 @@ describe("question pages (criterion 3)", () => {
     expect(answerFor(q)).toBe(
       "I've checked 5 tools farmers market vendors use to take card payments at a self-serve stand. " +
         "2 of them have no monthly fee (per-sale fees may still apply): Alpha Pay, Charlie Pay. " +
-        "The lowest published monthly price is $5 (Bravo Pay).",
+        "The lowest published monthly price is $5 (Bravo Pay). " +
+        "I also make a free one, Market Day: Free tally for your booth.",
     );
+  });
+});
+
+describe("Ryan's own tools", () => {
+  const bravo = () => dir().tools.find((t) => t.slug === "bravo-pay")!;
+
+  it("every real job names one", () => {
+    for (const j of loadDirectory(path.join(process.cwd(), "content")).jobs) expect(j.own_tool.name).toBeTruthy();
+  });
+
+  it("show on every entry for the job, once", () => {
+    expect(ownTools(bravo(), dir().jobs).map((t) => t.name)).toEqual(["Market Day"]);
+    expect(ownTools(entry(), dir().jobs)).toEqual([]); // already listed by hand in the entry
+  });
+
+  it("stay hidden everywhere until they are live", () => {
+    const d = dir();
+    for (const j of d.jobs) j.own_tool.live = false;
+    expect(ownTools(bravo(), d.jobs)).toEqual([]);
+    expect(answerFor(questions(d)[0]!)).not.toMatch(/I also make/);
+  });
+
+  it("must link to rutledgelogic.com", () => {
+    const jobs = dir().jobs;
+    jobs[0]!.own_tool.url = "https://rutledgelogic.com.evil.example";
+    expect(checkJobs(jobs)[0]).toMatch(/must link to rutledgelogic.com/);
   });
 });
 

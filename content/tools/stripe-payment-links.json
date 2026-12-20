@@ -11,8 +11,7 @@
     "caterer"
   ],
   "jobs": [
-    "take-payments-unattended",
-    "take-card-payments"
+    "take-payments-unattended"
   ],
   "summary": "Create a link for a product or a pay-what-you-owe amount and download its QR code from the dashboard. The QR code doesn't expire unless you turn the link off.",
   "pricing": {

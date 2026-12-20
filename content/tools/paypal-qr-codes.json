@@ -10,8 +10,7 @@
     "home-vendor"
   ],
   "jobs": [
-    "take-payments-unattended",
-    "take-card-payments"
+    "take-payments-unattended"
   ],
   "summary": "A business account can show a QR code that customers scan to pay with PayPal, Venmo or a card. Useful when you already sell online through PayPal.",
   "pricing": {

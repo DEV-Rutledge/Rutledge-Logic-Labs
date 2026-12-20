@@ -1,0 +1,23 @@
+{
+  "name": "SumUp",
+  "slug": "sumup",
+  "website": "https://www.sumup.com/en-us/",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor"
+  ],
+  "jobs": [
+    "track-sales"
+  ],
+  "summary": "A card reader with a phone app that takes cards and cash and includes sales reports. SumUp says the no-monthly-fee option suits seasonal businesses.",
+  "pricing": {
+    "summary": "No monthly fee on the basic option, but you buy the reader. 2.6% + 10¢ per in-person card sale. POS Plus is $49/month.",
+    "from_usd_month": 49,
+    "free_plan": true,
+    "source_url": "https://www.sumup.com/en-us/credit-card-processing-fees/",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [],
+  "free_options": [],
+  "updated_on": "2026-12-20"
+}

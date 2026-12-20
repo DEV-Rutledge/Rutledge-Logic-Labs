@@ -1,0 +1,23 @@
+{
+  "name": "Loyverse POS",
+  "slug": "loyverse-pos",
+  "website": "https://loyverse.com",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor"
+  ],
+  "jobs": [
+    "track-sales"
+  ],
+  "summary": "A register app for a phone or tablet. It keeps recording sales when the internet drops and shows your best-selling items.",
+  "pricing": {
+    "summary": "Free, with sales reports for the last 31 days. Longer sales history is a $7/month add-on per store.",
+    "from_usd_month": 7,
+    "free_plan": true,
+    "source_url": "https://loyverse.com/pricing",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [],
+  "free_options": [],
+  "updated_on": "2026-12-20"
+}

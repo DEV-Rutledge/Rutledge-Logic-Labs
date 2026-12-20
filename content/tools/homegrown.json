@@ -9,8 +9,7 @@
     "homestead"
   ],
   "jobs": [
-    "take-payments-unattended",
-    "sell-online"
+    "take-payments-unattended"
   ],
   "summary": "An ordering page for farm stands: customers scan a QR code to see what's in stock, pay, or pre-order for pickup, so you get a record of what sold.",
   "pricing": {

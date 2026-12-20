@@ -7,6 +7,7 @@ import {
   toolEntrySchema,
   type Audience,
   type Job,
+  type OwnTool,
   type ToolEntry,
 } from "@/lib/directory-schema";
 
@@ -39,6 +40,15 @@ export class ContentError extends Error {
 }
 
 const readJson = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
+
+const isRutledgeUrl = (url: string) => RUTLEDGE_HOST.test(new URL(url).hostname);
+
+/** Rules for jobs.json beyond the schema. */
+export function checkJobs(jobs: Job[]): string[] {
+  return jobs
+    .filter((j) => !isRutledgeUrl(j.own_tool.url))
+    .map((j) => `content/jobs.json: ${j.id}: own_tool must link to rutledgelogic.com`);
+}
 
 /** Every quality rule beyond the schema. Returns human-readable problems; empty means publishable. */
 export function checkEntry(
@@ -88,7 +98,7 @@ export function checkEntry(
   }
 
   entry.free_options.forEach((f, i) => {
-    if (f.kind === "rutledge" && !RUTLEDGE_HOST.test(new URL(f.url).hostname)) {
+    if (f.kind === "rutledge" && !isRutledgeUrl(f.url)) {
       problems.push(where(`free_options[${i}]: a "rutledge" option must link to rutledgelogic.com`));
     }
   });
@@ -100,6 +110,8 @@ export function loadDirectory(root: string, today = new Date().toISOString().sli
   const problems: string[] = [];
   const jobs = jobsFileSchema.parse(readJson(path.join(root, "jobs.json")));
   const banned = bannedWordsSchema.parse(readJson(path.join(root, "agent", "banned-words.json")));
+
+  problems.push(...checkJobs(jobs));
 
   const dir = path.join(root, "tools");
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort() : [];
@@ -175,6 +187,14 @@ export function questions({ tools, jobs }: Directory): Question[] {
   return out;
 }
 
+/** Ryan's live tools for an entry's jobs, so each one shows on every page it fits without being typed into entries. */
+export function ownTools(entry: ToolEntry, jobs: Job[]): OwnTool[] {
+  const listed = new Set(entry.free_options.map((f) => f.url));
+  return jobs
+    .filter((j) => entry.jobs.includes(j.id) && j.own_tool.live && !listed.has(j.own_tool.url))
+    .map((j) => j.own_tool);
+}
+
 /** A factual answer built only from entry data, so it can't drift from what the entries say. */
 export function answerFor(q: Question): string {
   const n = q.tools.length;
@@ -191,5 +211,7 @@ export function answerFor(q: Question): string {
   if (priced[0]) {
     parts.push(`The lowest published monthly price is $${priced[0].pricing.from_usd_month} (${priced[0].name}).`);
   }
+  const own = q.job.own_tool;
+  if (own.live) parts.push(`I also make a free one, ${own.name}: ${own.note}`);
   return parts.join(" ");
 }

@@ -10,8 +10,7 @@
     "home-vendor"
   ],
   "jobs": [
-    "take-payments-unattended",
-    "take-card-payments"
+    "take-payments-unattended"
   ],
   "summary": "Make a payment link, print its QR code at the stand, and customers pay by card on their own phone. Sales land in the same Square account as your market-day reader.",
   "pricing": {

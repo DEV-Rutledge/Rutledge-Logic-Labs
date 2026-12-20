@@ -27,13 +27,6 @@
       "date": "2026-11-01"
     }
   ],
-  "free_options": [
-    {
-      "name": "Market Day",
-      "url": "https://marketday.rutledgelogic.com",
-      "kind": "rutledge",
-      "note": "Free tally for your booth."
-    }
-  ],
+  "free_options": [],
   "updated_on": "2026-12-01"
 }

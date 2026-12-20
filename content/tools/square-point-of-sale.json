@@ -1,0 +1,32 @@
+{
+  "name": "Square Point of Sale",
+  "slug": "square-point-of-sale",
+  "website": "https://squareup.com",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor",
+    "farm"
+  ],
+  "jobs": [
+    "track-sales"
+  ],
+  "summary": "Ring up card and cash sales on a phone or tablet, then see what sold by item. It can take cards offline, but you cover any that are declined later.",
+  "pricing": {
+    "summary": "Square Free is $0/month with 2.6% + 15¢ per tapped or dipped card. Recording a cash sale is free. Square Plus is $49/month per location.",
+    "from_usd_month": 49,
+    "free_plan": true,
+    "source_url": "https://squareup.com/us/en/point-of-sale/software/pricing",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [
+    {
+      "point": "Cornell's farmers market research program says farms report checking customers out faster with Square, with fewer errors.",
+      "tone": "likes",
+      "source_url": "https://farmersmarketresearch.cornell.edu/about/why-use-pos.php",
+      "source_kind": "other",
+      "date": "2026-12-20"
+    }
+  ],
+  "free_options": [],
+  "updated_on": "2026-12-20"
+}

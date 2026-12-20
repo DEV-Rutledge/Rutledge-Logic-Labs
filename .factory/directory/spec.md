@@ -89,7 +89,8 @@ so the site never publishes thin pages. Ryan adds jobs; the agent may propose ne
 - `pricing.checked_on` older than 120 days shows "Price may be out of date" on the page. The agent refreshes the oldest entries each run.
 - No invented numbers, ratings or user counts. No "best", "#1" or ranking claims unless a cited source says so.
 - Banned hype words in entry text (list in `content/agent/banned-words.json`, e.g. "game-changer", "revolutionize", "seamless", "unlock").
-- Rutledge tools are listed as a free option only where they actually do the job, always labeled **Made by me**.
+- Tool Finder only covers questions one of Ryan's own tools answers (decided 2026-12-20). Every job in `jobs.json` names that tool in `own_tool`; a job without one fails `npm test`.
+- The site shows that tool on every entry and question page for the job, always labeled **Made by me**, with a note that says what it doesn't do. Nothing shows until `own_tool.live` is true.
 - No affiliate links in v1. If added later, they are labeled on the page.
 - A vendor can ask for a correction through the "Spot something wrong?" link; corrections are handled within a week.
 
