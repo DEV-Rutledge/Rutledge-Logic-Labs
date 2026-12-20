@@ -11,7 +11,7 @@ The rules here and in `.factory/directory/spec.md` are not optional. If a rule s
 3. Only change files under `content/`. Never touch site code, tests, `jobs.json` or `banned-words.json`. CI fails a directory PR that does.
 
 ## The run
-1. **Pick the work.** Take the top item under "Next" in `queue.md`. Also pick the 3 entries with the oldest `pricing.checked_on` to refresh.
+1. **Pick the work.** Take the top item under "Next" in `queue.md`. Only research jobs that are in `jobs.json`; each one is a question a Rutledge tool answers. Also pick the 3 entries with the oldest `pricing.checked_on` to refresh.
 2. **Research.** Use web search. Prefer, in this order: the vendor's own pricing or help page, then independent reviews and news,
    then public owner discussions (Reddit, Hacker News, forums). Never use private groups, paywalled pages or logged-in content.
    The Hacker News search API (`https://hn.algolia.com/api/v1/search?query=...`) is free and needs no key.
@@ -20,7 +20,7 @@ The rules here and in `.factory/directory/spec.md` are not optional. If a rule s
      No public price: leave the entry out and list it in the PR under "Skipped".
    - `owners_say`: paraphrase in your own words, one point each, with the link. No quotes over 15 words, no usernames or people's names.
      Use the post's date; if the page shows none, use today's date. Say so when a point comes from a company that sells a competing product.
-   - `free_options`: real free alternatives only. A Rutledge tool (`kind: "rutledge"`) only where it actually does the job.
+   - `free_options`: real free alternatives only. Don't add Ryan's own tools: the site puts them on every page they fit, marked **Made by me**, from `own_tool` in `jobs.json`.
    - Set `checked_on` and `updated_on` to today for anything you checked.
 4. **Check your work.** Run `npm ci` once, then `npm test`. Fix every problem it lists. Then re-read each changed entry against this checklist:
    - [ ] Every number appears on the page linked next to it (or in a search result quoting that page; mark those in the PR).
@@ -32,7 +32,7 @@ The rules here and in `.factory/directory/spec.md` are not optional. If a rule s
 6. **Open the PR** titled `Directory: week of <YYYY-MM-DD>` with:
    - a table of entries (name, new or updated, price line, sources used),
    - "Checked via search results only" for any number you could not open the page for,
-   - "Skipped" with reasons, and "Suggested jobs" if a new question page would help (Ryan adds jobs, you don't),
+   - "Skipped" with reasons, and "Suggested jobs" if a new question page would help (only ones a Rutledge tool already answers; Ryan adds jobs, you don't),
    - the `npm test` result.
    Never merge it. Ryan reviews and merges.
 

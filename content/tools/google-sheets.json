@@ -1,0 +1,23 @@
+{
+  "name": "Google Sheets",
+  "slug": "google-sheets",
+  "website": "https://workspace.google.com/products/sheets/",
+  "category": "bookkeeping-taxes",
+  "audiences": [
+    "market-vendor"
+  ],
+  "jobs": [
+    "track-sales"
+  ],
+  "summary": "A spreadsheet you set up yourself: one row per product, with what you brought and what you sold. Flexible, but you type in every number.",
+  "pricing": {
+    "summary": "The app is listed as free. The paid business version, Google Workspace Starter, is $7/month per user with a 1-year commitment.",
+    "from_usd_month": 7,
+    "free_plan": true,
+    "source_url": "https://apps.apple.com/us/app/google-sheets/id842849113",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [],
+  "free_options": [],
+  "updated_on": "2026-12-20"
+}

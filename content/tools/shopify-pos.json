@@ -1,0 +1,23 @@
+{
+  "name": "Shopify POS",
+  "slug": "shopify-pos",
+  "website": "https://www.shopify.com/pos",
+  "category": "payments-pos",
+  "audiences": [
+    "market-vendor"
+  ],
+  "jobs": [
+    "track-sales"
+  ],
+  "summary": "In-person checkout tied to a Shopify online store, so booth and website sales land in one place. More than you need if you only sell at a booth.",
+  "pricing": {
+    "summary": "Basic is $39/month paid monthly, with 2.6% + 10¢ per in-person card sale. POS Pro adds $89/month per location.",
+    "from_usd_month": 39,
+    "free_plan": false,
+    "source_url": "https://www.shopify.com/pos/pricing",
+    "checked_on": "2026-12-20"
+  },
+  "owners_say": [],
+  "free_options": [],
+  "updated_on": "2026-12-20"
+}

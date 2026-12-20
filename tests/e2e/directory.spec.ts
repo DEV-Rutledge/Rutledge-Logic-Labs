@@ -64,6 +64,12 @@ test.describe("Tool Finder", () => {
     await expectTapTargets(page);
   });
 
+  test("Ryan's tool shows on an entry that doesn't list it by hand", async ({ page }) => {
+    await page.goto("/tools/bravo-pay");
+    await expect(page.getByRole("link", { name: "Market Day" })).toBeVisible();
+    await expect(page.getByText("Made by me")).toBeVisible();
+  });
+
   test("old prices are flagged (criterion 4)", async ({ page }) => {
     await page.goto("/tools/foxtrot-pay");
     await expect(page.getByText("Price may be out of date (last checked Jan 15, 2025).")).toBeVisible();
@@ -78,6 +84,9 @@ test.describe("Tool Finder", () => {
     const items = page.locator("section[aria-labelledby=compare] li");
     await expect(items).toHaveCount(5);
     await expect(items.first()).toContainText("Alpha Pay");
+    const mine = page.locator("section[aria-labelledby=mine]");
+    await expect(mine).toContainText("Made by me");
+    await expect(mine.getByRole("link", { name: "Market Day" })).toHaveAttribute("href", "https://marketday.rutledgelogic.com");
     const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
     expect(ld["@type"]).toBe("FAQPage");
     expect(ld.mainEntity[0].name).toBe("What do farmers market vendors use to take card payments at a self-serve stand?");

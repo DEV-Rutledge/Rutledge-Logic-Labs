@@ -2,7 +2,7 @@
 stage: launch
 updated: 2026-12-20
 summary: Catalog live with Market Day. Tool Finder pages merged (PR #10). Slice 3 adds the agent routine and the first 6 entries (self-serve stand payments).
-next_action: Merge the slice 3 PR before Monday 12:32 UTC, when the first scheduled research run fires.
+next_action: When honorstand.rutledgelogic.com is live, set `live` to true for Honor Stand in content/jobs.json.
 blocker: none
 
 ## History
@@ -26,3 +26,4 @@ blocker: none
 - 2026-12-20 directory: spec drafted (.factory/directory/spec.md)
 - 2026-12-20 directory: slices 1 and 2 merged (PR #10)
 - 2026-12-20 directory: slice 3, routine + queue + first 6 entries; slice 4, weekly Monday research run scheduled
+- 2026-12-20 directory: covers only questions Ryan's tools answer; his tool shows on each page it fits; 5 track-sales entries added

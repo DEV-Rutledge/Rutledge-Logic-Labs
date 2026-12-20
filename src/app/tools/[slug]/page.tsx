@@ -6,7 +6,7 @@ import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Chip, formatDay, MadeByMe, priceLine, StaleNote } from "@/components/tool-parts";
 import { AUDIENCE_LABELS, CATEGORY_LABELS } from "@/lib/directory-schema";
 import { REPO_URL } from "@/lib/site";
-import { getDirectory, questions } from "@/services/directory";
+import { getDirectory, ownTools, questions } from "@/services/directory";
 
 export const dynamicParams = false;
 
@@ -40,6 +40,10 @@ const kindLabel = {
 export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
   const tool = find((await params).slug);
   if (!tool) notFound();
+  const freeOptions = [
+    ...ownTools(tool, getDirectory().jobs).map((t) => ({ ...t, kind: "rutledge" as const })),
+    ...tool.free_options,
+  ];
   const related = questions(getDirectory()).filter((q) => q.tools.some((t) => t.slug === tool.slug));
   const correction = `${REPO_URL}/issues/new?title=${encodeURIComponent(`Correction: ${tool.name}`)}`;
 
@@ -114,13 +118,13 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
             </section>
           )}
 
-          {tool.free_options.length > 0 && (
+          {freeOptions.length > 0 && (
             <section aria-labelledby="free">
               <h2 id="free" className="text-xl font-semibold">
                 Free options
               </h2>
               <ul className="mt-3 flex flex-col gap-3">
-                {tool.free_options.map((f) => (
+                {freeOptions.map((f) => (
                   <li key={f.url} className="flex flex-col gap-1 rounded-lg border bg-card p-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <a

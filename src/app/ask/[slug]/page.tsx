@@ -29,9 +29,7 @@ export default async function QuestionPage({ params }: PageProps<"/ask/[slug]">)
   const q = find((await params).slug);
   if (!q) notFound();
   const answer = answerFor(q);
-  const rutledge = q.tools
-    .flatMap((t) => t.free_options)
-    .filter((f, i, all) => f.kind === "rutledge" && all.findIndex((x) => x.url === f.url) === i);
+  const own = q.job.own_tool;
 
   return (
     <>
@@ -59,6 +57,21 @@ export default async function QuestionPage({ params }: PageProps<"/ask/[slug]">)
           <p className="text-lg">{answer}</p>
           <p className="text-muted-foreground">{q.job.intro}</p>
 
+          {own.live && (
+            <section aria-labelledby="mine" className="rounded-lg border bg-card p-4">
+              <h2 id="mine" className="flex flex-wrap items-center gap-2 text-xl font-semibold">
+                Free from me <MadeByMe />
+              </h2>
+              <a
+                className="mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4"
+                href={own.url}
+              >
+                {own.name}
+              </a>
+              <p>{own.note}</p>
+            </section>
+          )}
+
           <section aria-labelledby="compare">
             <h2 id="compare" className="text-xl font-semibold">
               The options, no-monthly-fee first
@@ -82,23 +95,6 @@ export default async function QuestionPage({ params }: PageProps<"/ask/[slug]">)
             </ol>
           </section>
 
-          {rutledge.length > 0 && (
-            <section aria-labelledby="mine" className="rounded-lg border bg-card p-4">
-              <h2 id="mine" className="flex flex-wrap items-center gap-2 text-xl font-semibold">
-                Free from me <MadeByMe />
-              </h2>
-              <ul className="mt-2">
-                {rutledge.map((f) => (
-                  <li key={f.url}>
-                    <a className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4" href={f.url}>
-                      {f.name}
-                    </a>
-                    <p>{f.note}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
           <SoftLine />
         </article>
       </main>

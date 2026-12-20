@@ -2,21 +2,45 @@
   {
     "id": "take-payments-unattended",
     "phrase": "take card payments at a self-serve stand",
-    "intro": "An honor stand or unattended farm stand has no one at the register, so the usual card reader doesn't work. These are the ways sellers take card and phone payments when nobody is there: QR codes, payment links and phone apps customers already have."
+    "intro": "An honor stand or unattended farm stand has no one at the register, so the usual card reader doesn't work. These are the ways sellers take card and phone payments when nobody is there: QR codes, payment links and phone apps customers already have.",
+    "own_tool": {
+      "name": "Market Day",
+      "url": "https://marketday.rutledgelogic.com",
+      "note": "Free tally for your booth.",
+      "live": true
+    }
   },
   {
     "id": "take-card-payments",
     "phrase": "take card payments",
-    "intro": "Card readers, tap-to-pay on a phone, and the fees that come with them."
+    "intro": "Card readers, tap-to-pay on a phone, and the fees that come with them.",
+    "own_tool": {
+      "name": "Market Day",
+      "url": "https://marketday.rutledgelogic.com",
+      "note": "Free tally for your booth.",
+      "live": false
+    }
   },
   {
     "id": "sell-online",
     "phrase": "sell online",
-    "intro": "Online stores, pre-orders and pickup scheduling for small food and farm sellers."
+    "intro": "Online stores, pre-orders and pickup scheduling for small food and farm sellers.",
+    "own_tool": {
+      "name": "Market Day",
+      "url": "https://marketday.rutledgelogic.com",
+      "note": "Free tally for your booth.",
+      "live": true
+    }
   },
   {
     "id": "track-sales",
     "phrase": "track sales",
-    "intro": "Keeping a running count of what sold, for how much, and how people paid."
+    "intro": "Keeping a running count of what sold, for how much, and how people paid.",
+    "own_tool": {
+      "name": "Market Day",
+      "url": "https://marketday.rutledgelogic.com",
+      "note": "Free tally for your booth.",
+      "live": true
+    }
   }
 ]

@@ -112,12 +112,24 @@ export const toolEntrySchema = z.strictObject({
 });
 export type ToolEntry = z.infer<typeof toolEntrySchema>;
 
+/** Ryan's own free tool for a job. Every job has one: Tool Finder only covers questions his tools answer. */
+export const ownToolSchema = z.strictObject({
+  name: text(60),
+  url: httpsUrl,
+  /** What it does for this job, and what it doesn't. */
+  note: text(160),
+  /** False until the app is open to the public. The site shows nothing about it until then. */
+  live: z.boolean(),
+});
+export type OwnTool = z.infer<typeof ownToolSchema>;
+
 export const jobSchema = z.strictObject({
   id: slug,
   /** Completes "What do <audience> use to ___?" */
   phrase: text(80),
   /** Short human-written intro shown on question pages. */
   intro: text(400),
+  own_tool: ownToolSchema,
 });
 export const jobsFileSchema = z.array(jobSchema).max(200);
 export type Job = z.infer<typeof jobSchema>;
