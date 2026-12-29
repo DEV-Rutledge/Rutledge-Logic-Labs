@@ -6,6 +6,10 @@ export const GUIDE_PATH = "/indiana-vendor-guide";
 export const FAQ_PATH = "/indiana-vendor-faq";
 export const PRIVACY_PATH = "/privacy";
 export const UNSUBSCRIBE_PATH = "/unsubscribe";
+/** Niche hub: Do I qualify? checker, then Tool Finder. */
+export const CHECKER_PATH = "/tools";
+export const CHECKER_HREF = "/tools#checker";
+export const TOOL_FINDER_HREF = "/tools#tool-finder";
 
 export const NOT_LEGAL_ADVICE =
   "This is general information, not legal advice; confirm with your county health department.";

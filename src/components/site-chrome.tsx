@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FOLLOW_LINKS, GITHUB_ORG_URL } from "@/lib/site";
-import { FAQ_PATH, GUIDE_PATH, PRIVACY_PATH } from "@/lib/vendor";
+import { CHECKER_HREF, FAQ_PATH, GUIDE_PATH, PRIVACY_PATH } from "@/lib/vendor";
 
 export function FollowLinks() {
   return (
@@ -25,7 +25,7 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
             Rutledge Logic Labs
           </Link>
           <nav aria-label="Site" className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            <Link href="/#checker" className="inline-flex min-h-11 items-center text-lavender underline underline-offset-4">
+            <Link href={CHECKER_HREF} className="inline-flex min-h-11 items-center text-lavender underline underline-offset-4">
               Do I qualify?
             </Link>
             <Link href={GUIDE_PATH} className="inline-flex min-h-11 items-center text-lavender underline underline-offset-4">
@@ -56,6 +56,10 @@ export function SiteFooter() {
             Source on GitHub
           </a>
           .{" "}
+          <Link className="underline underline-offset-4" href="/tools">
+            Tool Finder
+          </Link>
+          {" · "}
           <Link className="underline underline-offset-4" href={GUIDE_PATH}>
             Indiana vendor guide
           </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { toolsFor } from "@/lib/free-tools";
@@ -11,6 +11,7 @@ import { answersComplete, pruneAnswers, visibleQuestionIds } from "@/services/ch
 import {
   EMPTY_ANSWERS,
   type CheckerAnswers,
+  type CheckerReport,
   type Product,
   type ResultCard,
 } from "@/services/checker/types";
@@ -232,9 +233,11 @@ function ResultView({ card }: { card: ResultCard }) {
 export function QualifyChecker({
   catalog,
   leadsAvailable,
+  onReport,
 }: {
   catalog: { name: string; slug: string; jobs: string[]; summary: string }[];
   leadsAvailable: boolean;
+  onReport?: (report: CheckerReport | null) => void;
 }) {
   const [answers, setAnswers] = useState<CheckerAnswers>(EMPTY_ANSWERS);
   const [showResults, setShowResults] = useState(false);
@@ -282,6 +285,10 @@ export function QualifyChecker({
       tax: raw.tax ? attach(raw.tax) : null,
     };
   }, [answers, catalog, showResults]);
+
+  useEffect(() => {
+    onReport?.(report);
+  }, [report, onReport]);
 
   function update(patch: Partial<CheckerAnswers>) {
     setShowResults(false);
