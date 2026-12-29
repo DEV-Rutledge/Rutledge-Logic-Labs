@@ -51,4 +51,4 @@ Opening that link marks the lead unsubscribed. Later emails, if Ryan sends any, 
 
 ## Privacy contact
 
-The privacy page currently uses a placeholder contact. Replace `PRIVACY_CONTACT_PLACEHOLDER` in `src/lib/vendor.ts` before treating `/privacy` as final.
+The privacy page contact is [`ryan@rutledgelogic.com`](mailto:ryan@rutledgelogic.com) (`PRIVACY_CONTACT` in `src/lib/vendor.ts`).

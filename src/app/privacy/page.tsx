@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { PRIVACY_CONTACT_PLACEHOLDER, PRIVACY_PATH, UNSUBSCRIBE_PATH } from "@/lib/vendor";
+import { PRIVACY_CONTACT, PRIVACY_PATH, UNSUBSCRIBE_PATH } from "@/lib/vendor";
 
 export const metadata: Metadata = {
   title: "Privacy · Rutledge Logic Labs",
@@ -80,8 +80,8 @@ export default function PrivacyPage() {
         <h2>Export or delete</h2>
         <p>
           You can ask for a copy of your lead data, or ask us to delete it. Contact:{" "}
-          {PRIVACY_CONTACT_PLACEHOLDER}. We will export the stored fields in a common
-          machine-readable format, or delete the row.
+          <a href={`mailto:${PRIVACY_CONTACT}`}>{PRIVACY_CONTACT}</a>. We will export the stored
+          fields in a common machine-readable format, or delete the row.
         </p>
         <p>
           Ryan can export one lead from Neon with a query that selects the row by email, and can
