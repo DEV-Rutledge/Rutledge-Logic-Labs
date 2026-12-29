@@ -9,7 +9,7 @@ Status: the catalog is built and being proved; it isn't live yet. The approved s
 A repo shows up here when it is public, owned by DEV-Rutledge, has the `rutledge-free` topic and has a `rutledge.json` manifest at its root.
 Downloads come from the repo's GitHub Releases. The full rules are in [`.factory/spec.md`](.factory/spec.md).
 
-The site also has an Indiana vendor guide (`/indiana-vendor-guide`), FAQs (`/indiana-vendor-faq`), a front-page "Do I qualify?" checker, and a draft privacy page (`/privacy`). Checker results work without an email. Optional lead capture needs Neon and `DATABASE_URL`; see [docs/vendor-leads.md](docs/vendor-leads.md).
+The site also has an Indiana vendor guide (`/indiana-vendor-guide`), FAQs (`/indiana-vendor-faq`), a front-page "Do I qualify?" checker, and a privacy page (`/privacy`). Checker results work without an email. Optional lead capture needs Neon and `DATABASE_URL`; see [docs/vendor-leads.md](docs/vendor-leads.md).
 
 ## Run it locally
 ```bash
