@@ -22,12 +22,8 @@ export const CONSENT_CHECKBOX_LABEL =
 export const CONSENT_DETAIL =
   'By checking this box and selecting "Save my email," you agree that Rutledge Logic may save your email address, and your county and vendor type if you entered them, and send you these emails. You can unsubscribe with one click in any email, or ask us to export or delete your information at any time.';
 
-/**
- * No public inbox is listed in this repo yet. Ryan replaces this placeholder
- * before the privacy page is treated as final.
- */
-export const PRIVACY_CONTACT_PLACEHOLDER =
-  "Ryan at Rutledge Logic (contact address to be added before launch)";
+/** Public contact for privacy export, delete, and related requests. */
+export const PRIVACY_CONTACT = "ryan@rutledgelogic.com";
 
 export const GUIDE_ANCHORS = [
   "getting-started",

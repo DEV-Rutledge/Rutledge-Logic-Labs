@@ -56,3 +56,5 @@ Do not merge until Ryan approves.
 ## How Ryan exports or deletes a lead
 
 See `docs/vendor-leads.md`.
+
+2026-12-29: Privacy contact is now `ryan@rutledgelogic.com`; the `/privacy` Draft label is unchanged.
