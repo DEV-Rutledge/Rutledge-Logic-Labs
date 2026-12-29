@@ -15,10 +15,12 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.94.0",
+    "marked": "^18.4.4",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

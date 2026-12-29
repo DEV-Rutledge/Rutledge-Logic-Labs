@@ -1,0 +1,57 @@
+# Handoff for the Claude engineering team
+
+Date: 2026-12-29
+Repo: DEV-Rutledge/Rutledge-Logic-Labs (labs.rutledgelogic.com)
+Branch: `cursor/indiana-vendor-guide-359a`
+PR: draft, against `main`. Link is in the pull request for this branch. Do not merge until Ryan approves.
+
+## What was built
+
+1. **Indiana vendor guide** at `/indiana-vendor-guide`, from Farm Vendors `vendor-guide.md`. Section anchors are unchanged (`getting-started`, `home-based-vendor`, `homestead-vendor`, `compare`, `produce-only`, `eggs`, `poultry-and-rabbit`, `meat-and-hogs`, `deli-and-prepared-foods`, `dairy`, `retail-and-temporary-permits`, `labels`, `label-home-based`, `label-homestead`, `label-meat-poultry`, `label-rabbit`, `label-baskets`, `sales-tax`, `year-round`, `winter-home-vending`, `gift-baskets`, `hog-season`, `open-questions`, `sources`). Official source links, each rule's `Last checked: 2026-12-28`, and the conflict flags are kept. A visible note says: "This is general information, not legal advice; confirm with your county health department."
+2. **FAQ page** at `/indiana-vendor-faq` with 25 FAQs. Each item keeps its source, last-checked date, and a link to the matching guide anchor. FAQPage JSON-LD is on the page.
+3. **"Do I qualify?" checker** on the front page. Inputs and branching follow `checker-spec.md`. The decision table is data plus a pure function in `src/services/checker/`. Unit tests cover all 19 primary outcomes plus the sales-tax add-on. Results work with no email.
+4. **Consented lead capture** in Neon Postgres. Fields: email, optional county, optional vendor type, checker outcome, consent status, consent wording version, consent timestamp, unsubscribe token. The opt-in box starts unchecked. Nothing is stored without it. Server-side validation, a simple rate limit, a honeypot, and no PII in logs. The checker emails no one. `/unsubscribe?token=...` marks the lead unsubscribed in one click.
+5. **Draft privacy page** at `/privacy`, linked from the consent text and the footer. Ryan still needs to review it and add a public contact.
+
+## Specs and inputs
+
+- Farm Vendors content was requested from box path `/workspace/farm-vendors/`. That folder was not in this workspace. The same files were attached to the task and copied into `content/vendor/`:
+  - `vendor-guide.md`
+  - `vendor-faq.md`
+  - `checker-spec.md`
+  - `indiana-vendor-rules-brief.md` (the brief named in the task)
+- Honor Stand and Market Day URLs live in `src/lib/free-tools.ts`:
+  - https://honorstand.rutledgelogic.com
+  - https://marketday.rutledgelogic.com
+- Matching Tool Finder entries from `content/tools/*.json` are linked on result cards when the spec would show Honor Stand or Market Day.
+
+## Decisions and why
+
+- Guide and FAQ copy is Farm Vendors' wording. Only rendering and link targets changed.
+- Checker citations and last-checked dates live in `src/services/checker/data.ts` so one date updates the checker.
+- `DATABASE_URL` is optional. Missing it must not fail the build. The form then says email updates are not available yet.
+- Lead capture uses `@neondatabase/serverless` and `migrations/001_vendor_leads.sql`. The app does not create the table.
+- The user asked to store the checker outcome with the lead. The checker spec also said not to save the result category. This build stores outcome names only (for example `PRODUCE_ONLY,TAX_EXEMPT`), not the raw answers.
+- `content/jobs.json` still marks Honor Stand as not live for Tool Finder. The checker uses the Free Products URLs supplied for this task.
+- Privacy contact is a placeholder because the repo has no public inbox.
+- Free Products branding stays on Labs. The footer still points to Rutledge Logic for client work, as the existing catalog does.
+
+## Open issues
+
+- Privacy page is a draft for Ryan.
+- Privacy contact address is a placeholder.
+- Neon is not connected. Ryan creates the free-tier project, runs the migration, and sets `DATABASE_URL` in Vercel. Do not create databases or change Vercel, Neon, or DNS from this PR.
+- `/privacy` must stay linked before the form is treated as launch-ready.
+- Ryan must approve before anything goes live (checker spec release gate).
+
+## Next steps
+
+1. Ryan reviews the draft PR, the guide, the FAQs, the checker, and `/privacy`.
+2. Ryan adds a public contact on the privacy page.
+3. Ryan creates Neon, runs `migrations/001_vendor_leads.sql`, sets `DATABASE_URL` in Vercel, and redeploys.
+4. After Neon is live, confirm a consented save, a no-consent reject, and one-click unsubscribe.
+5. Do not merge until Ryan says so.
+
+## How Ryan exports or deletes a lead
+
+See `docs/vendor-leads.md`.

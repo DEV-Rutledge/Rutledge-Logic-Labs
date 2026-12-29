@@ -74,6 +74,9 @@ const pages: [string, string][] = [
   ["tool page", "/tools/alpha-pay"],
   ["stale tool page", "/tools/foxtrot-pay"],
   ["question page", "/ask/take-payments-unattended--market-vendor"],
+  ["vendor guide", "/indiana-vendor-guide"],
+  ["vendor faq", "/indiana-vendor-faq"],
+  ["privacy", "/privacy"],
 ];
 
 test("all text meets WCAG AA contrast (criterion 13)", async ({ page }, info) => {

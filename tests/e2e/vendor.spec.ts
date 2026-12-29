@@ -1,0 +1,43 @@
+import { expect, test } from "@playwright/test";
+
+test("guide page keeps anchors, sources, and the not-legal-advice note", async ({ page }) => {
+  await page.goto("/indiana-vendor-guide");
+  await expect(page.getByRole("heading", { level: 1, name: "Indiana vendor guide" })).toBeVisible();
+  await expect(page.getByRole("note").first()).toContainText("not legal advice");
+  await expect(page.locator("#home-based-vendor")).toHaveCount(1);
+  await expect(page.locator("#homestead-vendor")).toHaveCount(1);
+  await expect(page.getByText("Last checked: 2026-12-28").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "IC 16-42-5.3" }).first()).toBeVisible();
+});
+
+test("FAQ page lists 25 questions with FAQ structured data", async ({ page }) => {
+  await page.goto("/indiana-vendor-faq");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Indiana vendor FAQs");
+  await expect(page.locator("main li[id^=faq-]")).toHaveCount(25);
+  const json = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(json).toContain("FAQPage");
+});
+
+test("privacy page is linked from the footer", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "Privacy" }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacy");
+});
+
+test("checker shows a produce result without asking for email first", async ({ page }) => {
+  await page.goto("/#checker");
+  await page.getByRole("radio", { name: "Indiana", exact: true }).check();
+  await page.getByLabel("Whole, uncut fruits or vegetables").check();
+  await page.getByLabel("People buying for themselves (end consumers)").check();
+  await page.getByLabel("On my own property or farm, including a stand there").check();
+  await page.getByLabel("I hand it to the customer in person").check();
+  await page.getByLabel("Less than $25,000").check();
+  await page.getByRole("radio", { name: "No", exact: true }).check();
+  await page.getByLabel("None of these").check();
+  await page.getByRole("button", { name: "See my results" }).click();
+  await expect(page.getByRole("heading", { name: "You likely don't need a food permit for whole produce" })).toBeVisible();
+  await expect(page.getByText("Not legal advice. This is general information.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Want updates on selling as an Indiana vendor?" })).toBeVisible();
+  await expect(page.getByText("Email updates are not available yet.")).toBeVisible();
+});
