@@ -95,3 +95,65 @@
   height: 2px;
   background: var(--prism-gradient);
 }
+
+.guide-prose {
+  max-width: 65ch;
+}
+.guide-prose h2 {
+  margin-top: 2.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.guide-prose h3 {
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.guide-prose p,
+.guide-prose ul,
+.guide-prose ol,
+.guide-prose blockquote {
+  margin-top: 0.85rem;
+}
+.guide-prose ul,
+.guide-prose ol {
+  padding-left: 1.25rem;
+}
+.guide-prose ul {
+  list-style: disc;
+}
+.guide-prose ol {
+  list-style: decimal;
+}
+.guide-prose li + li {
+  margin-top: 0.35rem;
+}
+.guide-prose a {
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-prose blockquote {
+  border-left: 3px solid var(--color-lilac);
+  padding-left: 1rem;
+}
+.guide-table {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+.guide-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.guide-table th,
+.guide-table td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+.guide-table th {
+  background: var(--muted);
+}

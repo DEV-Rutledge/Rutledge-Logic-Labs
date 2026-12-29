@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { readEnv } from "@/lib/env";
+import { leadsConfigured, readEnv } from "@/lib/env";
 
 describe("readEnv", () => {
   it("allows a missing token (unauthenticated, lower rate limit)", () => {
-    expect(readEnv({})).toEqual({ GITHUB_TOKEN: undefined });
+    expect(readEnv({})).toEqual({ GITHUB_TOKEN: undefined, DATABASE_URL: undefined });
   });
 
   it("treats an empty token as missing", () => {
@@ -12,5 +12,11 @@ describe("readEnv", () => {
 
   it("passes a token through", () => {
     expect(readEnv({ GITHUB_TOKEN: "abc" }).GITHUB_TOKEN).toBe("abc");
+  });
+
+  it("treats a missing DATABASE_URL as lead capture off", () => {
+    expect(leadsConfigured({})).toBe(false);
+    expect(leadsConfigured({ DATABASE_URL: "" })).toBe(false);
+    expect(leadsConfigured({ DATABASE_URL: "postgres://example" })).toBe(true);
   });
 });

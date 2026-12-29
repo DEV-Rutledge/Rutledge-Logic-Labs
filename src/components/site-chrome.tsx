@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FOLLOW_LINKS, GITHUB_ORG_URL } from "@/lib/site";
+import { FAQ_PATH, GUIDE_PATH, PRIVACY_PATH } from "@/lib/vendor";
 
 export function FollowLinks() {
   return (
@@ -23,6 +24,20 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           <Link href="/" className="inline-flex min-h-11 items-center text-sm font-medium text-lavender">
             Rutledge Logic Labs
           </Link>
+          <nav aria-label="Site" className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            <Link href="/#checker" className="inline-flex min-h-11 items-center text-lavender underline underline-offset-4">
+              Do I qualify?
+            </Link>
+            <Link href={GUIDE_PATH} className="inline-flex min-h-11 items-center text-lavender underline underline-offset-4">
+              Indiana vendor guide
+            </Link>
+            <Link href={FAQ_PATH} className="inline-flex min-h-11 items-center text-lavender underline underline-offset-4">
+              FAQs
+            </Link>
+            <Link href="/tools" className="inline-flex min-h-11 items-center text-lavender underline underline-offset-4">
+              Tool Finder
+            </Link>
+          </nav>
           {children}
         </div>
       </div>
@@ -40,6 +55,18 @@ export function SiteFooter() {
           <a className="underline underline-offset-4" href={GITHUB_ORG_URL}>
             Source on GitHub
           </a>
+          .{" "}
+          <Link className="underline underline-offset-4" href={GUIDE_PATH}>
+            Indiana vendor guide
+          </Link>
+          {" · "}
+          <Link className="underline underline-offset-4" href={FAQ_PATH}>
+            FAQs
+          </Link>
+          {" · "}
+          <Link className="underline underline-offset-4" href={PRIVACY_PATH}>
+            Privacy
+          </Link>
           .
         </p>
         <div className="text-sm">
