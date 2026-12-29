@@ -12,7 +12,7 @@ Do not merge until Ryan approves.
 2. **FAQ page** at `/indiana-vendor-faq` with 25 FAQs. Each item keeps its source, last-checked date, and a link to the matching guide anchor. FAQPage JSON-LD is on the page.
 3. **"Do I qualify?" checker** on the front page. Inputs and branching follow `checker-spec.md`. The decision table is data plus a pure function in `src/services/checker/`. Unit tests cover all 19 primary outcomes plus the sales-tax add-on. Results work with no email.
 4. **Consented lead capture** in Neon Postgres. Fields: email, optional county, optional vendor type, checker outcome, consent status, consent wording version, consent timestamp, unsubscribe token. The opt-in box starts unchecked. Nothing is stored without it. Server-side validation, a simple rate limit, a honeypot, and no PII in logs. The checker emails no one. `/unsubscribe?token=...` marks the lead unsubscribed in one click.
-5. **Draft privacy page** at `/privacy`, linked from the consent text and the footer. Ryan still needs to review it and add a public contact.
+5. **Privacy page** at `/privacy`, linked from the consent text and the footer. Contact is `ryan@rutledgelogic.com`.
 
 ## Specs and inputs
 
@@ -34,13 +34,11 @@ Do not merge until Ryan approves.
 - Lead capture uses `@neondatabase/serverless` and `migrations/001_vendor_leads.sql`. The app does not create the table.
 - The user asked to store the checker outcome with the lead. The checker spec also said not to save the result category. This build stores outcome names only (for example `PRODUCE_ONLY,TAX_EXEMPT`), not the raw answers.
 - `content/jobs.json` still marks Honor Stand as not live for Tool Finder. The checker uses the Free Products URLs supplied for this task.
-- Privacy contact is a placeholder because the repo has no public inbox.
+- Privacy contact is `ryan@rutledgelogic.com`.
 - Free Products branding stays on Labs. The footer still points to Rutledge Logic for client work, as the existing catalog does.
 
 ## Open issues
 
-- Privacy page is a draft for Ryan.
-- Privacy contact address is a placeholder.
 - Neon is not connected. Ryan creates the free-tier project, runs the migration, and sets `DATABASE_URL` in Vercel. Do not create databases or change Vercel, Neon, or DNS from this PR.
 - `/privacy` must stay linked before the form is treated as launch-ready.
 - Ryan must approve before anything goes live (checker spec release gate).
@@ -48,13 +46,13 @@ Do not merge until Ryan approves.
 ## Next steps
 
 1. Ryan reviews the draft PR, the guide, the FAQs, the checker, and `/privacy`.
-2. Ryan adds a public contact on the privacy page.
-3. Ryan creates Neon, runs `migrations/001_vendor_leads.sql`, sets `DATABASE_URL` in Vercel, and redeploys.
-4. After Neon is live, confirm a consented save, a no-consent reject, and one-click unsubscribe.
-5. Do not merge until Ryan says so.
+2. Ryan creates Neon, runs `migrations/001_vendor_leads.sql`, sets `DATABASE_URL` in Vercel, and redeploys.
+3. After Neon is live, confirm a consented save, a no-consent reject, and one-click unsubscribe.
+4. Do not merge until Ryan says so.
 
 ## How Ryan exports or deletes a lead
 
 See `docs/vendor-leads.md`.
 
 2026-12-29: Privacy contact is now `ryan@rutledgelogic.com`; the `/privacy` Draft label is unchanged.
+2026-12-29: `/privacy` Draft label and draft wording removed; contact remains `ryan@rutledgelogic.com`.

@@ -23,6 +23,7 @@ test("privacy page is linked from the footer", async ({ page }) => {
   await page.getByRole("contentinfo").getByRole("link", { name: "Privacy" }).click();
   await expect(page).toHaveURL(/\/privacy$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacy");
+  await expect(page.getByText("Draft", { exact: false })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "ryan@rutledgelogic.com" })).toHaveAttribute(
     "href",
     "mailto:ryan@rutledgelogic.com",

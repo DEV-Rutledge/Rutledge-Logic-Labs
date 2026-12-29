@@ -15,20 +15,14 @@ export default function PrivacyPage() {
       <SiteHeader>
         <h1 className="mt-3 text-4xl font-semibold md:text-5xl">Privacy</h1>
         <p className="mt-4 max-w-prose text-lg text-muted-foreground">
-          Draft for Ryan to review before launch. This page covers the optional email form on the
-          Indiana vendor checker.
+          This page covers the optional email form on the Indiana vendor checker.
         </p>
       </SiteHeader>
       <main className="guide-prose mx-auto w-full max-w-3xl flex-1 px-5 py-10">
-        <p className="rounded-lg border border-border bg-card px-4 py-3 text-sm" role="note">
-          Draft privacy policy. Ryan still needs to add a public contact address and approve this
-          wording.
-        </p>
-
         <h2>Who this is</h2>
         <p>
           Rutledge Logic Labs is the free-tools site at labs.rutledgelogic.com. It is separate from
-          paid client work. This draft covers the optional lead form on the &quot;Do I qualify?&quot;
+          paid client work. This page covers the optional lead form on the &quot;Do I qualify?&quot;
           checker.
         </p>
 
