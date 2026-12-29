@@ -3,7 +3,8 @@
 Date: 2026-12-29
 Repo: DEV-Rutledge/Rutledge-Logic-Labs (labs.rutledgelogic.com)
 Branch: `cursor/indiana-vendor-guide-359a`
-PR: draft, against `main`. Link is in the pull request for this branch. Do not merge until Ryan approves.
+PR: draft, against `main`: https://github.com/DEV-Rutledge/Rutledge-Logic-Labs/pull/13
+Do not merge until Ryan approves.
 
 ## What was built
 
