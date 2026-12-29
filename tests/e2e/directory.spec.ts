@@ -20,7 +20,9 @@ async function expectTapTargets(page: Page) {
 test.describe("Tool Finder", () => {
   test("lists every entry, most recently checked first, with question links (criterion 1)", async ({ page }) => {
     await page.goto("/tools");
-    await expect(page.getByRole("heading", { name: "Tool Finder", level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "How to become a home vendor in Indiana", level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Tool Finder", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Do I qualify?" })).toBeVisible();
     const cards = page.locator("section[aria-labelledby=all-tools] h3");
     await expect(cards).toHaveCount(6);
     await expect(cards.last()).toHaveText("Foxtrot Pay");
@@ -102,6 +104,9 @@ test.describe("Tool Finder", () => {
 
   test("sitemap lists tool and question pages (criterion 6)", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("https://labs.rutledgelogic.com/tools");
+    expect(xml).toContain("https://labs.rutledgelogic.com/indiana-vendor-guide");
+    expect(xml).toContain("https://labs.rutledgelogic.com/indiana-vendor-faq");
     expect(xml).toContain("https://labs.rutledgelogic.com/tools/alpha-pay");
     expect(xml).toContain("https://labs.rutledgelogic.com/ask/take-payments-unattended--market-vendor");
     expect(xml).not.toContain("take-card-payments--restaurant");
@@ -109,7 +114,7 @@ test.describe("Tool Finder", () => {
 
   test("home links to the Tool Finder", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: /^Tool Finder:/ }).click();
+    await page.getByRole("link", { name: "Open Tool Finder" }).click();
     await expect(page).toHaveURL(/\/tools$/);
   });
 });

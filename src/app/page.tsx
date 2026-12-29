@@ -1,28 +1,11 @@
 import Link from "next/link";
-import { QualifyChecker } from "@/components/checker/qualify-checker";
 import { FollowLinks, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ProductCard } from "@/components/product-card";
 import { SoftLine } from "@/components/product-parts";
 import { TypeFilter } from "@/components/type-filter";
-import { leadsConfigured } from "@/lib/env";
 import { PRODUCT_TYPES, type ProductType } from "@/lib/manifest";
-import { FAQ_PATH, GUIDE_PATH } from "@/lib/vendor";
 import { getCatalog } from "@/services/catalog-source";
 import { topThree, type Product } from "@/services/catalog";
-import { getDirectory } from "@/services/directory";
-
-function safeCatalog() {
-  try {
-    return getDirectory().tools.map((t) => ({
-      name: t.name,
-      slug: t.slug,
-      jobs: t.jobs,
-      summary: t.summary,
-    }));
-  } catch {
-    return [];
-  }
-}
 
 function parseType(value: string | string[] | undefined): ProductType | null {
   const v = Array.isArray(value) ? value[0] : value;
@@ -38,45 +21,24 @@ export default function Home({ searchParams }: PageProps<"/">) {
           I&apos;m Ryan. I build software for small businesses, and sometimes the tools I make along
           the way are worth giving away. Download them, read the code, use them however you like.
         </p>
-        <p className="mt-4">
-          <Link
-            href="/tools"
-            className="inline-flex min-h-11 items-center font-medium text-lavender underline underline-offset-4"
-          >
-            Tool Finder: what other vendors use, what it costs, and the free option →
-          </Link>
-        </p>
-        <p className="mt-2">
-          <Link
-            href={GUIDE_PATH}
-            className="inline-flex min-h-11 items-center font-medium text-lavender underline underline-offset-4"
-          >
-            Indiana vendor guide
-          </Link>
-          {" · "}
-          <Link
-            href={FAQ_PATH}
-            className="inline-flex min-h-11 items-center font-medium text-lavender underline underline-offset-4"
-          >
-            FAQs
-          </Link>
-          {" · "}
-          <Link
-            href="#checker"
-            className="inline-flex min-h-11 items-center font-medium text-lavender underline underline-offset-4"
-          >
-            Do I qualify?
-          </Link>
-        </p>
       </SiteHeader>
       <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-10">
-        <QualifyChecker
-          leadsAvailable={leadsConfigured()}
-          catalog={safeCatalog()}
-        />
-        <div className="mt-12">
-          <Catalog searchParams={searchParams} />
-        </div>
+        <aside className="mb-10 rounded-xl border border-border bg-card p-5">
+          <h2 className="text-lg font-semibold">Need a tool someone else already uses?</h2>
+          <p className="mt-2 max-w-prose text-muted-foreground">
+            Tool Finder lists software for different kinds of small businesses, with a free option
+            when I have one.
+          </p>
+          <p className="mt-3">
+            <Link
+              href="/tools"
+              className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+            >
+              Open Tool Finder
+            </Link>
+          </p>
+        </aside>
+        <Catalog searchParams={searchParams} />
       </main>
       <SiteFooter />
     </>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AUDIENCE_LABELS, CATEGORY_LABELS, type ToolEntry } from "@/lib/directory-schema";
 import { cn } from "@/lib/utils";
-import { isStale } from "@/services/directory";
+import { isStale } from "@/lib/directory-stale";
 
 export function formatDay(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {

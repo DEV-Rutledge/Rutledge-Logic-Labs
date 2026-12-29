@@ -10,11 +10,12 @@ import {
   type OwnTool,
   type ToolEntry,
 } from "@/lib/directory-schema";
+import { daysSince, isStale, STALE_DAYS } from "@/lib/directory-stale";
+
+export { daysSince, isStale, STALE_DAYS };
 
 /** A question page appears only once this many entries back it. */
 export const QUESTION_THRESHOLD = 5;
-/** Prices checked longer ago than this show an out-of-date note. */
-export const STALE_DAYS = 120;
 /** Quoted text longer than this many words is copying, not paraphrasing. */
 export const MAX_QUOTE_WORDS = 15;
 
@@ -146,14 +147,6 @@ export function getDirectory(): Directory {
   const fixture = process.env.DIRECTORY_FIXTURE && !process.env.VERCEL ? process.env.DIRECTORY_FIXTURE : null;
   cached ??= loadDirectory(fixture ?? path.join(process.cwd(), "content"));
   return cached;
-}
-
-export function daysSince(date: string, today = new Date()): number {
-  return Math.floor((today.getTime() - Date.parse(`${date}T00:00:00Z`)) / 86_400_000);
-}
-
-export function isStale(entry: ToolEntry, today = new Date()): boolean {
-  return daysSince(entry.pricing.checked_on, today) > STALE_DAYS;
 }
 
 /** Most recently checked first, then name. */
