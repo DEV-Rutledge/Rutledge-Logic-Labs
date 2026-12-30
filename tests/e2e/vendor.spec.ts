@@ -46,6 +46,9 @@ test("privacy page is linked from the footer", async ({ page }) => {
     "href",
     "mailto:ryan@rutledgelogic.com",
   );
+  await expect(page.getByRole("heading", { name: "Export or delete" })).toBeVisible();
+  await expect(page.getByText("including your email, county, vendor type, and checker outcome names")).toBeVisible();
+  await expect(page.getByText("delete the whole row, including those outcome names")).toBeVisible();
 });
 
 test("home page has no checker", async ({ page }) => {
