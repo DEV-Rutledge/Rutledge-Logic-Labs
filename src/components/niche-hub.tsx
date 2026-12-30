@@ -19,6 +19,7 @@ import {
 } from "@/lib/directory-schema";
 import { HONOR_STAND, MARKET_DAY } from "@/lib/free-tools";
 import { FAQ_PATH, GUIDE_PATH } from "@/lib/vendor";
+import { LABEL_MAKER_PATH } from "@/services/label-maker/types";
 import type { CheckerReport } from "@/services/checker/types";
 import type { Question } from "@/services/directory";
 
@@ -95,6 +96,12 @@ export function NicheHub({
           href={FAQ_PATH}
         >
           Indiana vendor FAQs
+        </Link>
+        <Link
+          className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+          href={LABEL_MAKER_PATH}
+        >
+          Indiana label maker
         </Link>
       </p>
 

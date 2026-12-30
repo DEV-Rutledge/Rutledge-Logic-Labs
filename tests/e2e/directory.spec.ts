@@ -107,6 +107,7 @@ test.describe("Tool Finder", () => {
     expect(xml).toContain("https://labs.rutledgelogic.com/tools");
     expect(xml).toContain("https://labs.rutledgelogic.com/indiana-vendor-guide");
     expect(xml).toContain("https://labs.rutledgelogic.com/indiana-vendor-faq");
+    expect(xml).toContain("https://labs.rutledgelogic.com/indiana-label-maker");
     expect(xml).toContain("https://labs.rutledgelogic.com/tools/alpha-pay");
     expect(xml).toContain("https://labs.rutledgelogic.com/ask/take-payments-unattended--market-vendor");
     expect(xml).not.toContain("take-card-payments--restaurant");

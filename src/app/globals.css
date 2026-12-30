@@ -70,6 +70,9 @@
   html {
     @apply font-sans;
   }
+  fieldset {
+    min-width: 0;
+  }
   body {
     @apply bg-background text-foreground antialiased;
   }
@@ -156,4 +159,39 @@
 }
 .guide-table th {
   background: var(--muted);
+}
+
+.print-sheets {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.25in;
+  }
+  body {
+    background: #fff;
+  }
+  .label-maker-root header,
+  .label-maker-root footer,
+  .label-maker-root .no-print {
+    display: none !important;
+  }
+  .label-maker-root main {
+    margin: 0;
+    max-width: none;
+    padding: 0;
+  }
+  .print-sheets {
+    display: block !important;
+  }
+  .label-sheet {
+    break-after: page;
+    page-break-after: always;
+  }
+  .label-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
 }

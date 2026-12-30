@@ -92,6 +92,14 @@ export default function PrivacyPage() {
 
         <h2>Cookies</h2>
         <p>The checker and the lead form do not set cookies.</p>
+
+        <h2>Indiana label maker</h2>
+        <p>
+          The Indiana label maker stores nothing. Label details stay in the page while you use it.
+          They are not saved to a database, analytics, local storage, or the URL. Refreshing the page
+          clears the form. This tool does not show an email form. If an optional email form is added
+          later, it will follow the farm vendor hub consent.
+        </p>
       </main>
       <SiteFooter />
     </>

@@ -77,6 +77,7 @@ const pages: [string, string][] = [
   ["vendor guide", "/indiana-vendor-guide"],
   ["vendor faq", "/indiana-vendor-faq"],
   ["privacy", "/privacy"],
+  ["label maker", "/indiana-label-maker"],
 ];
 
 test("all text meets WCAG AA contrast (criterion 13)", async ({ page }, info) => {
