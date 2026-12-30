@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/ask` },
     { url: `${SITE_URL}/indiana-vendor-guide` },
     { url: `${SITE_URL}/indiana-vendor-faq` },
+    { url: `${SITE_URL}/indiana-label-maker` },
     { url: `${SITE_URL}/privacy` },
     ...d.tools.map((t) => ({ url: `${SITE_URL}/tools/${t.slug}`, lastModified: t.updated_on })),
     ...questions(d).map((q) => ({ url: `${SITE_URL}/ask/${q.slug}` })),

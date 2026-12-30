@@ -239,6 +239,8 @@ Fees and deadlines vary by county. As one local example, Hancock County's tempor
 
 Use the label for the category you're selling under. Print the required statement at no smaller than 10-point type. (Sources: [IC 16-42-5.3](https://iga.in.gov/ic/2026/Title_16/Article_42/Chapter_5.3.pdf), [IC 16-42-5.4](https://iga.in.gov/ic/2026/Title_16/Article_42/Chapter_5.4.pdf). Last checked: 2026-12-28)
 
+You can lay out a printable home-based or homestead label with the [Indiana label maker](/indiana-label-maker). It is a helper, not legal advice. Confirm with your county health department or IDOH.
+
 <a id="label-home-based"></a>
 
 ### Home-based vendor label

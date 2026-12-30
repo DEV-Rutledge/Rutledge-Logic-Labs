@@ -57,3 +57,13 @@ See `docs/vendor-leads.md`.
 2026-12-29: Privacy contact is now `ryan@rutledgelogic.com`; the `/privacy` Draft label is unchanged.
 2026-12-29: `/privacy` Draft label and draft wording removed; contact remains `ryan@rutledgelogic.com`.
 2026-12-29: Home is the free-tools catalog again, with one Tool Finder card and no checker. `/tools` is the niche hub: Do I qualify? at the top, Tool Finder below. Checker outcomes map to Tool Finder segments in `src/lib/checker-segments.ts`. Honor Stand is featured there from `src/lib/free-tools.ts` and `content/jobs.json`. Guide and `/tools` titles and H1s target “how to become a home vendor in Indiana.” Privacy files were not changed.
+
+## Indiana label maker (2026-12-30)
+
+Draft PR against `main`. Adds a free browser tool at `/indiana-label-maker` for Indiana home-based vendor labels (IC 16-42-5.3) and homestead / small farm labels (IC 16-42-5.4). The page is linked from `/tools` next to the guide and FAQ links, from the guide Labels section, and from the FAQ “What statement goes on my food label?”. It is on the sitemap.
+
+The statute home-based statement is the default. IDOH handbook wording (Summer 2025) is a selectable alternative. A screen-only note tells the vendor to confirm with the county health department or IDOH. The required statement stays at 10-point type or larger. Label details stay in React state only: no account, no server save, no local storage. The optional email form is left off because draft PR #18 (consent text) is still open; this change does not edit `src/lib/vendor.ts` or consent code. `/privacy` now says the label maker stores nothing.
+
+Print uses the browser dialog, including Save as PDF. No PDF library and no new server route.
+
+Do not merge, push to main, or deploy without Ryan's yes.
