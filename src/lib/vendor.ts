@@ -18,13 +18,13 @@ export const CHECKER_NOT_LEGAL_ADVICE =
   "Not legal advice. This is general information. Confirm the rules with your county health department, IDOH, BOAH, or the Indiana State Egg Board before you sell.";
 
 /** Bump this when the consent checkbox or the paragraph under it changes. */
-export const CONSENT_WORDING_VERSION = "2026-12-29.1";
+export const CONSENT_WORDING_VERSION = "2026-12-30.1";
 
 export const CONSENT_CHECKBOX_LABEL =
   "Yes, I want Rutledge Logic to email me updates about Indiana vendor rules, guides, and free tools.";
 
 export const CONSENT_DETAIL =
-  'By checking this box and selecting "Save my email," you agree that Rutledge Logic may save your email address, and your county and vendor type if you entered them, and send you these emails. You can unsubscribe with one click in any email, or ask us to export or delete your information at any time.';
+  'We\'ll save your email and your checker result, and your county and vendor type if you entered them. By checking this box and selecting "Save my email," you agree that Rutledge Logic may send you these emails. You can unsubscribe with one click in any email, or ask us to export or delete your information at any time.';
 
 /** Public contact for privacy export, delete, and related requests. */
 export const PRIVACY_CONTACT = "ryan@rutledgelogic.com";

@@ -23,7 +23,7 @@ This repo does not create the Neon database or change Vercel settings.
 
 ## Export one lead
 
-In the Neon SQL editor, replace the email and run:
+Export selects every stored field, including `checker_outcome` (the checker outcome names, not the raw answers). In the Neon SQL editor, replace the email and run:
 
 ```sql
 SELECT email, county, vendor_type, checker_outcome, consent_status,
@@ -35,6 +35,8 @@ WHERE email = 'person@example.com';
 Download the result as CSV or JSON and send it to the person who asked.
 
 ## Delete one lead
+
+Delete removes the whole row, including `checker_outcome`:
 
 ```sql
 DELETE FROM vendor_leads

@@ -1,6 +1,26 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it, beforeEach } from "vitest";
-import { CONSENT_WORDING_VERSION } from "@/lib/vendor";
+import { CONSENT_DETAIL, CONSENT_WORDING_VERSION } from "@/lib/vendor";
 import { leadInputSchema, rateLimit, resetRateLimit } from "@/services/leads";
+
+describe("consent wording", () => {
+  it("tells the visitor we save email, checker result, and optional county and vendor type", () => {
+    expect(CONSENT_DETAIL).toContain("We'll save your email and your checker result");
+    expect(CONSENT_DETAIL).toContain("county and vendor type if you entered them");
+    expect(CONSENT_WORDING_VERSION).toBe("2026-12-30.1");
+  });
+});
+
+describe("lead export and delete notes", () => {
+  const notes = readFileSync(path.join(process.cwd(), "docs/vendor-leads.md"), "utf8");
+
+  it("selects checker_outcome on export and deletes the whole row", () => {
+    expect(notes).toMatch(/SELECT[\s\S]*checker_outcome[\s\S]*FROM vendor_leads/);
+    expect(notes).toMatch(/DELETE FROM vendor_leads/);
+    expect(notes).toContain("Delete removes the whole row, including `checker_outcome`");
+  });
+});
 
 describe("lead validation", () => {
   it("rejects a submission without explicit consent", () => {

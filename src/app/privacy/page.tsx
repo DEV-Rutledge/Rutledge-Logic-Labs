@@ -75,7 +75,8 @@ export default function PrivacyPage() {
         <p>
           You can ask for a copy of your lead data, or ask us to delete it. Contact:{" "}
           <a href={`mailto:${PRIVACY_CONTACT}`}>{PRIVACY_CONTACT}</a>. We will export the stored
-          fields in a common machine-readable format, or delete the row.
+          fields, including your email, county, vendor type, and checker outcome names, in a common
+          machine-readable format, or delete the whole row, including those outcome names.
         </p>
         <p>
           Ryan can export one lead from Neon with a query that selects the row by email, and can

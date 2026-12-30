@@ -57,3 +57,4 @@ See `docs/vendor-leads.md`.
 2026-12-29: Privacy contact is now `ryan@rutledgelogic.com`; the `/privacy` Draft label is unchanged.
 2026-12-29: `/privacy` Draft label and draft wording removed; contact remains `ryan@rutledgelogic.com`.
 2026-12-29: Home is the free-tools catalog again, with one Tool Finder card and no checker. `/tools` is the niche hub: Do I qualify? at the top, Tool Finder below. Checker outcomes map to Tool Finder segments in `src/lib/checker-segments.ts`. Honor Stand is featured there from `src/lib/free-tools.ts` and `content/jobs.json`. Guide and `/tools` titles and H1s target “how to become a home vendor in Indiana.” Privacy files were not changed.
+2026-12-30: Consent text now says we save the email, checker result, and county and vendor type if entered. Consent wording version is `2026-12-30.1`. Export and delete notes name the stored checker outcome.
